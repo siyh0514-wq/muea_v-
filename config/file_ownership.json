@@ -241,6 +241,412 @@
       "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
+      "path": ".claude/agents/artifact-custody.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/cardnews-production.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/ci-repair.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/configuration-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/creative-copy.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/dependency-maintenance.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/documentation-maintenance.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/documentation-quality.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/evidence-debugging.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/keyword-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/localization-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/people-operations.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/performance-metrics.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/pipeline-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/regression-testing.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/release-verification.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/secure-review.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/security-quality.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/skill-contract-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/skill-evaluation.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/staffing-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/technical-documentation.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/test-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/trend-research.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/video-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/viral-reverse-analysis.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/visual-quality.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/web-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/workflow-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/artifact-custody/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/cardnews-production/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/ci-repair/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/configuration-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/creative-copy/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/dependency-maintenance/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/documentation-maintenance/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/documentation-quality/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/evidence-debugging/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/keyword-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/localization-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/people-operations/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/performance-metrics/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/pipeline-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/regression-testing/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/release-verification/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/secure-review/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/security-quality/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/skill-contract-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/skill-evaluation/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/staffing-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/technical-documentation/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/test-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/trend-research/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/video-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/viral-reverse-analysis/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/visual-quality/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/web-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/workflow-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
       "path": ".env.example",
       "owner": "configuration-engineering",
       "reviewer": "security-quality",
@@ -295,6 +701,13 @@
       "reviewer": "documentation-quality",
       "mode": "maintain",
       "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "CLAUDE.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
     },
     {
       "path": "config/api_keys.json",
@@ -393,6 +806,13 @@
       "reviewer": "regression-testing",
       "mode": "preserve",
       "duty": "Preserve exact historical README blob"
+    },
+    {
+      "path": "docs/CLAUDE_CODE.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
     },
     {
       "path": "docs/DESCRIPTION_GUIDE.md",
@@ -638,6 +1058,13 @@
       "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Validate input, rendering, local-only boundary and UI behavior"
+    },
+    {
+      "path": "tests/test_claude_compat.cjs",
+      "owner": "test-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
     },
     {
       "path": "tests/test_file_staffing.cjs",

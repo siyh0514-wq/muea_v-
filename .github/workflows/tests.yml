@@ -40,3 +40,5 @@ jobs:
           node file_staffing.cjs --check
           node tests/test_file_staffing.cjs
           node file_staffing.cjs workflows/file_staffing.example.json
+      - name: Verify Claude Code compatibility structure
+        run: node tests/test_claude_compat.cjs
