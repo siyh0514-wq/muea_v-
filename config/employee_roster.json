@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "manager": "people-operations",
+  "unit": "estimated effort points per planning cycle, not hours or money",
+  "policy": {
+    "max_extra_staff": 3,
+    "max_extra_per_role": 1,
+    "max_attempts": 3,
+    "max_active_workers": 8
+  },
+  "roles": [
+    {
+      "id": "ci-repair",
+      "department": "인프라 운영팀",
+      "duty": "GitHub Actions 실행 장애 진단",
+      "output": "실패 로그·실행 서버·정책 증거",
+      "capacity": 8
+    },
+    {
+      "id": "evidence-debugging",
+      "department": "개발팀",
+      "duty": "코드 결함 재현 및 최소 수정",
+      "output": "재현 사례·패치·회귀 테스트",
+      "capacity": 8
+    },
+    {
+      "id": "secure-review",
+      "department": "정보보안팀",
+      "duty": "권한·입력·파일·의존성 보안 검토",
+      "output": "취약점 근거·보안 수정 요구",
+      "capacity": 8
+    },
+    {
+      "id": "trend-research",
+      "department": "시장조사팀",
+      "duty": "최신 공개 자료·콘텐츠·스킬 조사",
+      "output": "날짜·출처·관측값 원본",
+      "capacity": 8
+    },
+    {
+      "id": "viral-reverse-analysis",
+      "department": "데이터분석팀",
+      "duty": "검증된 조사·지표를 전략과 실험 가설로 종합",
+      "output": "비교표·검증 가능한 가설",
+      "capacity": 8
+    },
+    {
+      "id": "creative-copy",
+      "department": "콘텐츠기획팀",
+      "duty": "근거에 맞는 후킹·카피·대본 설계",
+      "output": "검토 가능한 원고·스토리 JSON",
+      "capacity": 8
+    },
+    {
+      "id": "cardnews-production",
+      "department": "디자인팀",
+      "duty": "승인 원고 기반 Figma·SVG 카드뉴스 제작",
+      "output": "편집 가능한 결과물·레이아웃 확인",
+      "capacity": 8
+    },
+    {
+      "id": "skill-evaluation",
+      "department": "인재교육팀",
+      "duty": "스킬 구조·평가 사례·교육 및 개선",
+      "output": "스킬 변경·평가 기록",
+      "capacity": 8
+    },
+    {
+      "id": "release-verification",
+      "department": "독립 품질관리팀",
+      "duty": "독립 최종 감사 및 출시 여부 판정",
+      "output": "실행 증거·미해결 결함·승인 요청",
+      "capacity": 8
+    },
+    {
+      "id": "performance-metrics",
+      "department": "데이터분석팀",
+      "duty": "관측 데이터 정규화·분모 검증·지표 계산",
+      "output": "계산식·비교 가능성·누락값",
+      "capacity": 8
+    },
+    {
+      "id": "regression-testing",
+      "department": "품질검수팀",
+      "duty": "독립 회귀 테스트 실행",
+      "output": "실제 테스트 로그·종료 상태·검증 범위",
+      "capacity": 8
+    },
+    {
+      "id": "visual-quality",
+      "department": "품질검수팀",
+      "duty": "실제 카드뉴스 시각 검수",
+      "output": "카드별 통과·실패·수정 요청",
+      "capacity": 8
+    },
+    {
+      "id": "pipeline-engineering",
+      "department": "자동화 개발팀",
+      "duty": "main.py 처리 흐름, 메타데이터, 입력·완료 상태",
+      "output": "실행 경로·상태 회귀 테스트",
+      "capacity": 8
+    },
+    {
+      "id": "video-engineering",
+      "department": "영상 제작 기술팀",
+      "duty": "영상 생성 API와 숏폼 제작 코드, 실제 출력 상태",
+      "output": "검증된 파일·미완료 상태·API 테스트 범위",
+      "capacity": 8
+    },
+    {
+      "id": "keyword-engineering",
+      "department": "키워드 기술팀",
+      "duty": "키워드 추천·선택·대본 엔진",
+      "output": "선택 검증·출처 구분·회귀 사례",
+      "capacity": 8
+    },
+    {
+      "id": "localization-engineering",
+      "department": "다국어 기술팀",
+      "duty": "언어·버전 생성 및 고유 파일 저장",
+      "output": "언어별 원고·버전 보존 테스트",
+      "capacity": 8
+    },
+    {
+      "id": "web-engineering",
+      "department": "웹 개발팀",
+      "duty": "웹 UI·API·HTML 렌더링",
+      "output": "입력 검증·안전 렌더링·실행 결과",
+      "capacity": 8
+    },
+    {
+      "id": "configuration-engineering",
+      "department": "설정관리팀",
+      "duty": "API·모델·환경 설정 구조 검증",
+      "output": "설정 스키마·의존성·민감정보 비노출 기록",
+      "capacity": 8
+    },
+    {
+      "id": "workflow-engineering",
+      "department": "워크플로 기술팀",
+      "duty": "노코드·자동화 JSON 및 도구 간 연결 검증",
+      "output": "입출력 계약·오류 처리·수동 승인 경계",
+      "capacity": 8
+    },
+    {
+      "id": "dependency-maintenance",
+      "department": "설치·공급망팀",
+      "duty": "패키지·설치 스크립트·환경 보안",
+      "output": "의존성 검증·설치 오류·공급망 근거",
+      "capacity": 8
+    },
+    {
+      "id": "documentation-maintenance",
+      "department": "문서관리팀",
+      "duty": "README와 상세 사용법 동기화, 원문 보존",
+      "output": "기존 구조 대비 검증·링크·사실 상태",
+      "capacity": 8
+    },
+    {
+      "id": "artifact-custody",
+      "department": "데이터보존팀",
+      "duty": "입력·출력·캐시·예시 자료의 보존 및 위험 검토",
+      "output": "파일 목록·보존 상태·안전 처리 제안",
+      "capacity": 8
+    },
+    {
+      "id": "staffing-engineering",
+      "department": "인사시스템 개발팀",
+      "duty": "인사팀 배정 엔진·직원 명부·파일 소유권·작업 장부",
+      "output": "배정 코드·정책 검증·충돌 테스트",
+      "capacity": 8
+    },
+    {
+      "id": "test-engineering",
+      "department": "테스트 개발팀",
+      "duty": "회귀 테스트 작성 및 구조 검증 코드 유지",
+      "output": "추가 테스트·실패 재현·실행 명령",
+      "capacity": 8
+    },
+    {
+      "id": "skill-contract-engineering",
+      "department": "스킬 운영 기술팀",
+      "duty": "개발·보안·인사·검수 스킬의 권한 경계 및 업무 계약 유지",
+      "output": "스킬 계약 변경과 독립 검증 요청",
+      "capacity": 8
+    },
+    {
+      "id": "technical-documentation",
+      "department": "기술문서팀",
+      "duty": "설치·API·웹 UI·워크플로 기술 가이드 관리",
+      "output": "코드와 일치하는 기술 안내·경로 증거",
+      "capacity": 8
+    },
+    {
+      "id": "security-quality",
+      "department": "독립 보안검수팀",
+      "duty": "보안 경계 및 패치 증거 독립 검수",
+      "output": "취약점 재현·수정 결과 판정",
+      "capacity": 8
+    },
+    {
+      "id": "documentation-quality",
+      "department": "독립 문서검수팀",
+      "duty": "기존 README와 기술 가이드 보존·사실·링크 검수",
+      "output": "원문 대조·링크·미검증 표시 판정",
+      "capacity": 8
+    }
+  ]
+}

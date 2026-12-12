@@ -1,0 +1,187 @@
+{
+  "tasks": [
+    {
+      "id": "source",
+      "role": "trend-research",
+      "title": "Collect dated public sources",
+      "priority": 90,
+      "effort": 6,
+      "status": "pending",
+      "depends_on": [],
+      "acceptance": "날짜·출처·관측값 원본",
+      "reads": [],
+      "writes": []
+    },
+    {
+      "id": "analyze",
+      "role": "viral-reverse-analysis",
+      "title": "Compare source observations",
+      "priority": 80,
+      "effort": 5,
+      "status": "pending",
+      "depends_on": [
+        "metrics"
+      ],
+      "acceptance": "비교표·검증 가능한 가설",
+      "reads": [],
+      "writes": []
+    },
+    {
+      "id": "copy",
+      "role": "creative-copy",
+      "title": "Draft evidence-based carousel",
+      "priority": 70,
+      "effort": 5,
+      "status": "pending",
+      "depends_on": [
+        "analyze"
+      ],
+      "acceptance": "검토 가능한 원고·스토리 JSON",
+      "reads": [],
+      "writes": []
+    },
+    {
+      "id": "design",
+      "role": "cardnews-production",
+      "title": "Create editable carousel",
+      "priority": 60,
+      "effort": 7,
+      "status": "pending",
+      "depends_on": [
+        "copy"
+      ],
+      "acceptance": "편집 가능한 결과물·레이아웃 확인",
+      "reads": [],
+      "writes": [
+        "output/cards"
+      ]
+    },
+    {
+      "id": "security",
+      "role": "secure-review",
+      "title": "Review untrusted content handling",
+      "priority": 90,
+      "effort": 5,
+      "status": "pending",
+      "depends_on": [],
+      "acceptance": "취약점 근거·보안 수정 요구",
+      "reads": [],
+      "writes": []
+    },
+    {
+      "id": "bug1",
+      "role": "evidence-debugging",
+      "title": "Reproduce defect A",
+      "priority": 90,
+      "effort": 6,
+      "status": "pending",
+      "depends_on": [],
+      "acceptance": "재현 사례·패치·회귀 테스트",
+      "reads": [],
+      "writes": [
+        "main.py"
+      ]
+    },
+    {
+      "id": "bug2",
+      "role": "evidence-debugging",
+      "title": "Reproduce defect B",
+      "priority": 80,
+      "effort": 6,
+      "status": "pending",
+      "depends_on": [],
+      "acceptance": "재현 사례·패치·회귀 테스트",
+      "reads": [],
+      "writes": [
+        "keyword_selector.py"
+      ]
+    },
+    {
+      "id": "bug3",
+      "role": "evidence-debugging",
+      "title": "Reproduce defect C",
+      "priority": 70,
+      "effort": 6,
+      "status": "pending",
+      "depends_on": [],
+      "acceptance": "재현 사례·패치·회귀 테스트",
+      "reads": [],
+      "writes": [
+        "workflow_safety.py"
+      ]
+    },
+    {
+      "id": "qa",
+      "role": "release-verification",
+      "title": "Independent final acceptance",
+      "priority": 100,
+      "effort": 6,
+      "status": "pending",
+      "depends_on": [
+        "design",
+        "security",
+        "bug1",
+        "bug2",
+        "bug3",
+        "visual-qa",
+        "regression"
+      ],
+      "acceptance": "실행 증거·미해결 결함·승인 요청",
+      "reads": [],
+      "writes": [],
+      "reviews": [
+        "design",
+        "bug1",
+        "bug2",
+        "bug3"
+      ]
+    },
+    {
+      "id": "metrics",
+      "role": "performance-metrics",
+      "title": "Validate observations and compute metrics",
+      "priority": 85,
+      "effort": 4,
+      "status": "pending",
+      "depends_on": [
+        "source"
+      ],
+      "acceptance": "Formula, denominators and missing values"
+    },
+    {
+      "id": "visual-qa",
+      "role": "visual-quality",
+      "title": "Inspect actual cards",
+      "priority": 95,
+      "effort": 4,
+      "status": "pending",
+      "depends_on": [
+        "design"
+      ],
+      "reviews": [
+        "design"
+      ],
+      "acceptance": "Per-card review evidence"
+    },
+    {
+      "id": "regression",
+      "role": "regression-testing",
+      "title": "Run exact revision regression",
+      "priority": 95,
+      "effort": 5,
+      "status": "pending",
+      "depends_on": [
+        "bug1",
+        "bug2",
+        "bug3"
+      ],
+      "reviews": [
+        "bug1",
+        "bug2",
+        "bug3"
+      ],
+      "acceptance": "Actual exit status and test output"
+    }
+  ],
+  "max_active_workers": 4
+}

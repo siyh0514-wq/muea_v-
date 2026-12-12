@@ -1,0 +1,1210 @@
+{
+  "version": 1,
+  "scope": "tracked files at rollout revision; register every future file",
+  "files": [
+    {
+      "path": "__pycache__/keyword_selector_web.cpython-312.pyc",
+      "owner": "artifact-custody",
+      "reviewer": "security-quality",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "__pycache__/keyword_selector.cpython-312.pyc",
+      "owner": "artifact-custody",
+      "reviewer": "security-quality",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": ".agents/skills/artifact-custody/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/cardnews-production/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/ci-repair/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/configuration-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/creative-copy/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/dependency-maintenance/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/documentation-maintenance/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/documentation-quality/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain role contract and verify independent duties"
+    },
+    {
+      "path": ".agents/skills/evidence-debugging/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/keyword-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/localization-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/people-operations/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/performance-metrics/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/pipeline-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/regression-testing/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/release-verification/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/secure-review/references/checklist.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/secure-review/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/security-quality/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain role contract and verify independent duties"
+    },
+    {
+      "path": ".agents/skills/skill-contract-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain role contract and verify independent duties"
+    },
+    {
+      "path": ".agents/skills/skill-evaluation/evals/cases.json",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/skill-evaluation/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/staffing-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/technical-documentation/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain role contract and verify independent duties"
+    },
+    {
+      "path": ".agents/skills/test-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/trend-research/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/video-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/viral-reverse-analysis/references/metrics.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/viral-reverse-analysis/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/visual-quality/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/web-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/workflow-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".claude/agents/artifact-custody.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/cardnews-production.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/ci-repair.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/configuration-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/creative-copy.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/dependency-maintenance.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/documentation-maintenance.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/documentation-quality.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/evidence-debugging.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/keyword-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/localization-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/people-operations.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/performance-metrics.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/pipeline-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/regression-testing.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/release-verification.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/secure-review.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/security-quality.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/skill-contract-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/skill-evaluation.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/staffing-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/technical-documentation.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/test-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/trend-research.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/video-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/viral-reverse-analysis.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/visual-quality.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/web-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/agents/workflow-engineering.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/artifact-custody/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/cardnews-production/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/ci-repair/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/configuration-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/creative-copy/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/dependency-maintenance/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/documentation-maintenance/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/documentation-quality/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/evidence-debugging/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/keyword-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/localization-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/people-operations/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/performance-metrics/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/pipeline-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/regression-testing/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/release-verification/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/secure-review/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/security-quality/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/skill-contract-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/skill-evaluation/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/staffing-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/technical-documentation/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/test-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/trend-research/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/video-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/viral-reverse-analysis/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/visual-quality/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/web-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".claude/skills/workflow-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": ".env.example",
+      "owner": "configuration-engineering",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Verify settings schema and placeholder credentials without disclosure"
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "owner": "ci-repair",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Preserve CI checks; verify workflow and actual runner evidence"
+    },
+    {
+      "path": ".gitignore",
+      "owner": "dependency-maintenance",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Verify install configuration, dependency and credential safety"
+    },
+    {
+      "path": "AGENTS.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain routing and governance without overriding owner approval"
+    },
+    {
+      "path": "API_REQUIREMENT.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "auto_video_creator.py",
+      "owner": "video-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify media/output status, safe files and manual publish boundary"
+    },
+    {
+      "path": "AUTOMATION_STRUCTURE.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "BEST_API_COMBO.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "CLAUDE.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": "config/api_keys.json",
+      "owner": "configuration-engineering",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Verify settings schema and placeholder credentials without disclosure"
+    },
+    {
+      "path": "config/config.json",
+      "owner": "configuration-engineering",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Verify settings schema and placeholder credentials without disclosure"
+    },
+    {
+      "path": "config/did_integration.json",
+      "owner": "configuration-engineering",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Verify settings schema and placeholder credentials without disclosure"
+    },
+    {
+      "path": "config/employee_roster.json",
+      "owner": "staffing-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate HR routing, capacity, file conflicts, and audit gate"
+    },
+    {
+      "path": "config/file_ownership.json",
+      "owner": "staffing-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate HR routing, capacity, file conflicts, and audit gate"
+    },
+    {
+      "path": "config/gemini_config.json",
+      "owner": "configuration-engineering",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Verify settings schema and placeholder credentials without disclosure"
+    },
+    {
+      "path": "config/keywords.json",
+      "owner": "keyword-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate keyword schema, selection and unverified metric labels"
+    },
+    {
+      "path": "config/languages.json",
+      "owner": "localization-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate multilingual version generation and output isolation"
+    },
+    {
+      "path": "config/search_console_integration.json",
+      "owner": "configuration-engineering",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Verify settings schema and placeholder credentials without disclosure"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "demo_output.txt",
+      "owner": "artifact-custody",
+      "reviewer": "security-quality",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "DEMO_WEB_UI.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/API_SETUP_GUIDE.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/archive/README-original.md",
+      "owner": "artifact-custody",
+      "reviewer": "regression-testing",
+      "mode": "preserve",
+      "duty": "Preserve exact historical README blob"
+    },
+    {
+      "path": "docs/CLAUDE_CODE.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": "docs/DESCRIPTION_GUIDE.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/FILE_STAFFING.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/KEYWORD_SELECTOR.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/PEOPLE_OPERATIONS.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/QUICK_START.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/SKILL_BENCHMARK_2026-12-12.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/WEB_UI_GUIDE.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/WEB_UI_SCREENSHOTS.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "file_staffing.cjs",
+      "owner": "staffing-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate HR routing, capacity, file conflicts, and audit gate"
+    },
+    {
+      "path": "input/completed/test.jpg",
+      "owner": "artifact-custody",
+      "reviewer": "security-quality",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "input/completed/test.json",
+      "owner": "artifact-custody",
+      "reviewer": "security-quality",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "input/scripts/examples.json",
+      "owner": "artifact-custody",
+      "reviewer": "security-quality",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "input/scripts/script_template.json",
+      "owner": "artifact-custody",
+      "reviewer": "security-quality",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "INSTALLATION.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "keyword_selector_web.py",
+      "owner": "web-engineering",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Validate input, rendering, local-only boundary and UI behavior"
+    },
+    {
+      "path": "keyword_selector.py",
+      "owner": "keyword-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate keyword schema, selection and unverified metric labels"
+    },
+    {
+      "path": "LICENSE",
+      "owner": "documentation-maintenance",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve copyright and license notices; verify third-party licensing separately; no license changes without owner approval."
+    },
+    {
+      "path": "main.py",
+      "owner": "pipeline-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify orchestration, state, safe file handling and error recovery"
+    },
+    {
+      "path": "multilingual_selector.py",
+      "owner": "localization-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate multilingual version generation and output isolation"
+    },
+    {
+      "path": "output/optimized/test_metadata.json",
+      "owner": "artifact-custody",
+      "reviewer": "security-quality",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "output/thumbnails/test_thumbnail.png",
+      "owner": "artifact-custody",
+      "reviewer": "security-quality",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "output/videos/test_final.jpg",
+      "owner": "artifact-custody",
+      "reviewer": "security-quality",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "people_operations.cjs",
+      "owner": "staffing-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate HR routing, capacity, file conflicts, and audit gate"
+    },
+    {
+      "path": "prompts/prompts.json",
+      "owner": "creative-copy",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify prompt schema, factual claims and brand-neutral content"
+    },
+    {
+      "path": "README.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "requirements.txt",
+      "owner": "dependency-maintenance",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Verify install configuration, dependency and credential safety"
+    },
+    {
+      "path": "SETUP_GUIDE.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "setup.bat",
+      "owner": "dependency-maintenance",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Verify install configuration, dependency and credential safety"
+    },
+    {
+      "path": "setup.sh",
+      "owner": "dependency-maintenance",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Verify install configuration, dependency and credential safety"
+    },
+    {
+      "path": "shorts_creator.py",
+      "owner": "video-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify media/output status, safe files and manual publish boundary"
+    },
+    {
+      "path": "simple_app.html",
+      "owner": "web-engineering",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Validate input, rendering, local-only boundary and UI behavior"
+    },
+    {
+      "path": "START_NOW.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "static/css/style.css",
+      "owner": "web-engineering",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Validate input, rendering, local-only boundary and UI behavior"
+    },
+    {
+      "path": "static/js/script.js",
+      "owner": "web-engineering",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Validate input, rendering, local-only boundary and UI behavior"
+    },
+    {
+      "path": "SUMMARY.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "templates/index.html",
+      "owner": "web-engineering",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Validate input, rendering, local-only boundary and UI behavior"
+    },
+    {
+      "path": "tests/test_claude_compat.cjs",
+      "owner": "test-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain Claude compatibility, preserve canonical employee roles and verify references."
+    },
+    {
+      "path": "tests/test_file_staffing.cjs",
+      "owner": "test-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "tests/test_legacy_video_status.py",
+      "owner": "test-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "tests/test_output_safety.py",
+      "owner": "test-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "tests/test_people_operations.cjs",
+      "owner": "test-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "tests/test_verify_project.py",
+      "owner": "test-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "tests/test_web_rendering.cjs",
+      "owner": "test-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "tests/test_workflow_safety.py",
+      "owner": "test-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "tests/test_workflow_status.py",
+      "owner": "test-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "verify_project.py",
+      "owner": "test-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "WORKFLOW_DIAGRAM.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "workflow_safety.py",
+      "owner": "pipeline-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify orchestration, state, safe file handling and error recovery"
+    },
+    {
+      "path": "workflows/automation_workflow.json",
+      "owner": "workflow-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify workflow input/output, approvals and real integration boundaries"
+    },
+    {
+      "path": "workflows/complete_workflow.json",
+      "owner": "workflow-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify workflow input/output, approvals and real integration boundaries"
+    },
+    {
+      "path": "workflows/employee_tasks.example.json",
+      "owner": "staffing-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate HR routing, capacity, file conflicts, and audit gate"
+    },
+    {
+      "path": "workflows/file_staffing.example.json",
+      "owner": "staffing-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate HR routing, capacity, file conflicts, and audit gate"
+    },
+    {
+      "path": "workflows/keyword_optimization.json",
+      "owner": "workflow-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify workflow input/output, approvals and real integration boundaries"
+    },
+    {
+      "path": "workflows/manual_input_workflow.json",
+      "owner": "workflow-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify workflow input/output, approvals and real integration boundaries"
+    },
+    {
+      "path": "workflows/nocode_integration.json",
+      "owner": "workflow-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify workflow input/output, approvals and real integration boundaries"
+    },
+    {
+      "path": "workflows/product_research.json",
+      "owner": "workflow-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify workflow input/output, approvals and real integration boundaries"
+    }
+  ]
+}

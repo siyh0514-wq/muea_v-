@@ -1,0 +1,44 @@
+name: Offline regression tests
+on:
+  push:
+    branches: [main, 'fix/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify source and skill structure
+        run: python verify_project.py
+      - name: Compile core module
+        run: python -m py_compile main.py workflow_safety.py keyword_selector.py keyword_selector_web.py auto_video_creator.py
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -v
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Run web rendering regression tests
+        run: node --test tests/test_web_rendering.cjs
+
+      - name: Run employee allocation regression tests
+        run: node tests/test_people_operations.cjs
+      - name: Check file ownership and staffing regressions
+        run: |
+          node file_staffing.cjs --check
+          node tests/test_file_staffing.cjs
+          node file_staffing.cjs workflows/file_staffing.example.json
+      - name: Verify Claude Code compatibility structure
+        run: node tests/test_claude_compat.cjs

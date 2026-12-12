@@ -5,12 +5,13 @@
 - 플랫폼별 최적화 (YouTube/TikTok/Instagram)
 - 다국어 대본 지원
 - 고화질 + 자막 필수
-- YouTube 자동 업로드
+- YouTube 수동 업로드 안내 (실제 업로드 미구현)
 """
 
 import argparse
 import json
 import os
+import tempfile
 from pathlib import Path
 
 
@@ -22,7 +23,7 @@ class ShortFormCreator:
             'name': 'YouTube Shorts', 
             'lengths': [15, 30, 45, 60],  # 선택 가능한 길이들
             'optimal': 60,
-            'upload': True  # 자동 업로드 지원
+            'upload': False  # manual Studio handoff only
         },
         'tiktok': {
             'name': 'TikTok',
@@ -126,14 +127,14 @@ class ShortFormCreator:
         # YouTube 자동 업로드 링크
         if self.platform == 'youtube':
             self.youtube_upload_url = self._generate_youtube_upload_link(product_name, script, thumbnail)
-            print(f"\n### 6️⃣ YouTube 자동 업로드")
+            print(f"\n### 6️⃣ YouTube 수동 업로드 안내")
             print(f"✅ 업로드 링크:")
             print(f"   {self.youtube_upload_url}")
             print(f"\n💡 사용법:")
             print(f"   1. 위 링크를 클릭")
             print(f"   2. 영상 파일 선택")
-            print(f"   3. 자동으로 제목/설명/태그 입력됨")
-            print(f"   4. '게시' 버튼만 클릭!")
+            print(f"   3. 저장된 초안의 제목/설명/태그를 검토 후 직접 입력")
+            print(f"   4. 가격·할인·광고 고지 및 공개 설정 확인 후 직접 게시")
         
         # 결과 저장
         result = {
@@ -146,7 +147,10 @@ class ShortFormCreator:
             'thumbnail': thumbnail,
             'video_length': self.video_length,
             'quality': self.quality,
-            'youtube_upload_url': self.youtube_upload_url if self.platform == 'youtube' else None
+            'youtube_upload_url': self.youtube_upload_url if self.platform == 'youtube' else None,
+            'upload_status': 'not_uploaded',
+            'media_status': 'not_rendered',
+            'claims_status': 'unverified_draft'
         }
         
         self._save_result(result)
@@ -340,65 +344,26 @@ class ShortFormCreator:
         print("└─────────────┴──────────────────────────────┴────────────────────────────────┘")
     
     def _generate_youtube_upload_link(self, product_name, script, thumbnail):
-        """YouTube 자동 업로드 링크 생성"""
-        import urllib.parse
-        
-        # 제목 생성
-        title_templates = {
-            'ko': f"{product_name} 최저가 🔥 쿠폰 + 할인 정보 #Shorts",
-            'zh': f"{product_name} 最低价 🔥 优惠券 + 折扣信息 #Shorts",
-            'en': f"{product_name} Lowest Price 🔥 Coupon + Discount #Shorts",
-            'ja': f"{product_name} 最安値 🔥 クーポン + 割引情報 #Shorts",
-            'th': f"{product_name} ราคาต่ำสุด 🔥 คูปอง + ส่วนลด #Shorts"
-        }
-        title = title_templates.get(self.language, title_templates['ko'])
-        
-        # 설명 생성
-        narrations = [scene['narration'] for scene in script]
-        description = '\n'.join(narrations)
-        description += f"\n\n📱 제품: {product_name}"
-        description += "\n🛒 구매 링크: [여기에 링크 입력]"
-        description += "\n\n#쇼핑 #최저가 #할인 #쿠폰 #Shorts"
-        
-        # YouTube Studio 업로드 URL 생성
-        # 실제로는 YouTube Data API를 사용해야 하지만, 여기서는 Studio 링크 제공
-        base_url = "https://studio.youtube.com/channel/UC/videos/upload"
-        
-        # URL 인코딩된 파라미터 생성 (YouTube Studio는 자동 입력 지원 안함, API 필요)
-        # 대신 복사 가능한 정보 제공
-        params = {
-            'title': title,
-            'description': description,
-            'tags': '쇼핑,최저가,할인,쿠폰,Shorts',
-            'category': '22',  # People & Blogs
-            'privacy': 'public'
-        }
-        
-        # 정보를 텍스트로 반환 (사용자가 복사 붙여넣기)
-        info = f"📋 복사해서 사용하세요:\n\n"
-        info += f"제목: {title}\n\n"
-        info += f"설명:\n{description}\n\n"
-        info += f"태그: {params['tags']}\n\n"
-        info += f"👉 업로드: https://studio.youtube.com/channel/UC/videos/upload"
-        
-        return base_url
-    
+        """Return the manual Studio entry point, not an upload result."""
+        return "https://studio.youtube.com/"
+
     def _save_result(self, result):
         """결과 저장"""
         output_dir = Path('output/shorts')
         output_dir.mkdir(parents=True, exist_ok=True)
         
-        filename = f"{result['product']}_{self.platform}_{self.language}_{self.video_length}s.json"
-        filepath = output_dir / filename
-        
-        with open(filepath, 'w', encoding='utf-8') as f:
+        # Never interpret product names as filesystem paths.
+        job_dir = Path(tempfile.mkdtemp(prefix='job-', dir=output_dir))
+        filepath = job_dir / 'story.json'
+
+        with open(filepath, 'x', encoding='utf-8') as f:
             json.dump(result, f, ensure_ascii=False, indent=2)
         
         print(f"\n✅ 결과 저장: {filepath}")
         
         # YouTube 업로드 정보 별도 저장
         if result.get('youtube_upload_url'):
-            upload_info_path = output_dir / f"{result['product']}_youtube_upload_info.txt"
+            upload_info_path = job_dir / 'youtube_upload_info.txt'
             
             # 제목 생성
             title_templates = {
@@ -417,9 +382,9 @@ class ShortFormCreator:
             description += "\n🛒 구매 링크: [여기에 링크 입력]"
             description += "\n\n#쇼핑 #최저가 #할인 #쿠폰 #Shorts"
             
-            with open(upload_info_path, 'w', encoding='utf-8') as f:
+            with open(upload_info_path, 'x', encoding='utf-8') as f:
                 f.write("=" * 60 + "\n")
-                f.write("YouTube 자동 업로드 정보\n")
+                f.write("YouTube 수동 업로드 초안 (가격·할인 검증 필요)\n")
                 f.write("=" * 60 + "\n\n")
                 f.write(f"📋 제목:\n{title}\n\n")
                 f.write("=" * 60 + "\n\n")
@@ -428,10 +393,10 @@ class ShortFormCreator:
                 f.write("🏷️ 태그:\n쇼핑,최저가,할인,쿠폰,Shorts\n\n")
                 f.write("=" * 60 + "\n\n")
                 f.write("🎬 카테고리: People & Blogs\n")
-                f.write("👀 공개 설정: 공개\n\n")
+                f.write("👀 공개 설정: 직접 확인 (기본 비공개 권장)\n\n")
                 f.write("=" * 60 + "\n\n")
                 f.write("📤 업로드 링크:\n")
-                f.write("https://studio.youtube.com/channel/UC/videos/upload\n\n")
+                f.write("https://studio.youtube.com/\n\n")
             
             print(f"✅ YouTube 업로드 정보 저장: {upload_info_path}")
 

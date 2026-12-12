@@ -5,14 +5,19 @@ YouTube 숏폼 자동화 메인 스크립트
 """
 
 import os
+import sys
 import json
 import time
 import base64
 from pathlib import Path
-from dotenv import load_dotenv
-
-# .env 파일 로드
-load_dotenv()
+# Load optional dotenv only for the actual CLI, not during offline test imports.
+def load_local_environment():
+    try:
+        from dotenv import load_dotenv
+    except ImportError:
+        return False
+    load_dotenv()
+    return True
 
 class YouTubeAutomation:
     def __init__(self):
@@ -46,18 +51,22 @@ class YouTubeAutomation:
             print("\n💡 시뮬레이션 모드로 실행됩니다:")
             print("   ✓ 이미지 분석 (기본값)")
             print("   ✓ 키워드 최적화 (기본값)")
-            print("   ✓ 썸네일 생성")
+            print("   ✓ 썸네일용 원본 복사")
             print("   ✗ 비디오 생성 (실제 생성 안됨)")
             print("\n📝 실제 사용하려면:")
             print("   1. .env 파일 생성")
             print("   2. GEMINI_API_KEY=your-key 입력")
             print("   3. DID_API_KEY=your-key 입력")
-            print("\n⏸️  계속하려면 Enter, 종료하려면 Ctrl+C")
-            try:
-                input()
-            except KeyboardInterrupt:
-                print("\n\n종료합니다.")
-                exit(0)
+            # CI, cron and redirected stdin must not block or raise EOFError.
+            if sys.stdin is not None and sys.stdin.isatty():
+                print("\n⏸️  계속하려면 Enter, 종료하려면 Ctrl+C")
+                try:
+                    input()
+                except EOFError:
+                    print("\n입력 스트림이 닫혀 시뮬레이션 모드로 계속합니다.")
+                except KeyboardInterrupt:
+                    print("\n\n종료합니다.")
+                    raise SystemExit(0)
             print("\n시뮬레이션 모드로 계속합니다...\n")
     
     def scan_input_folder(self):
@@ -133,7 +142,12 @@ class YouTubeAutomation:
         print("   ⏳ 5-8분 소요됩니다. 잠시만 기다려주세요...")
         video_path = self.create_video_with_did(pair['image'], script_data['script_text'], 
                                                  script_data.get('voice_id', 'ko-KR-SunHiNeural'))
-        print(f"   ✓ 비디오 생성 완료: {video_path}")
+        video_ready = bool(video_path and Path(video_path).suffix.lower() == '.mp4'
+                           and Path(video_path).is_file() and Path(video_path).stat().st_size > 0)
+        if video_ready:
+            print(f"   ✓ 비디오 파일 저장: {video_path}")
+        else:
+            print("   ⚠️ 실제 MP4 결과 없음: 미리보기 또는 생성 실패")
         
         # 7. 메타데이터 저장
         print("\n💾 7. 메타데이터 저장 중...")
@@ -142,26 +156,32 @@ class YouTubeAutomation:
         
         # 8. YouTube 업로드 (선택사항)
         youtube_url = None
-        if os.getenv('YOUTUBE_CLIENT_ID'):
+        if video_ready and os.getenv('YOUTUBE_CLIENT_ID'):
             print("\n📤 8. YouTube 업로드 중...")
             youtube_url = self.upload_to_youtube(video_path, thumbnail_path, optimized)
-            print(f"   ✓ 업로드 완료: {youtube_url}")
+            if youtube_url:
+                print(f"   ✓ 업로드 완료: {youtube_url}")
+            else:
+                print("   ⚠️ 실제 업로드가 확인되지 않았습니다.")
         else:
-            print("\n⏭️  8. YouTube 업로드 건너뛰기 (API 키 없음)")
-            print("   💡 비디오는 output/videos/ 폴더에 저장되었습니다.")
+            print("\n⏭️  8. YouTube 업로드 건너뛰기 (실제 MP4 또는 API 설정 없음)")
         
         # 9. 원본 파일 이동
         print("\n📦 9. 파일 정리 중...")
-        self.move_to_completed(pair)
-        print("   ✓ 원본 파일을 completed 폴더로 이동")
+        if video_ready:
+            self.move_to_completed(pair)
+            print("   ✓ 원본 파일을 completed 폴더로 이동")
+        else:
+            print("   ⚠️ 재시도를 위해 입력 파일을 원래 위치에 보존합니다.")
         
         print(f"\n{'='*60}")
-        print("✅ 처리 완료!")
+        print("✅ 로컬 MP4 저장 완료" if video_ready else "⚠️ 미완료: 실제 MP4 없음")
         print(f"{'='*60}")
         
         return {
             'name': pair['name'],
             'video': video_path,
+            'video_ready': video_ready,
             'thumbnail': thumbnail_path,
             'metadata': metadata_path,
             'youtube_url': youtube_url,
@@ -227,10 +247,11 @@ class YouTubeAutomation:
         # 여기서는 시뮬레이션
         print("   💡 실제 제품 리서치를 위해서는 Google Custom Search API가 필요합니다.")
         return {
-            'selling': True,
-            'platforms': ['쿠팡', '네이버쇼핑'],
-            'price_range': '가격 정보 없음',
-            'recommendation': '제품 리뷰 콘텐츠'
+            'selling': None,
+            'platforms': [],
+            'price_range': None,
+            'status': 'unverified',
+            'recommendation': None
         }
     
     def optimize_keywords(self, script_data, analysis_result, research_result):
@@ -291,13 +312,12 @@ JSON 형식으로 응답:
     
     def create_thumbnail(self, image_path, optimized):
         """썸네일 생성 (간단한 버전)"""
-        from PIL import Image, ImageDraw, ImageFont
         import shutil
         
         # 출력 경로
         output_dir = Path('output/thumbnails')
         output_dir.mkdir(parents=True, exist_ok=True)
-        output_path = output_dir / f"{image_path.stem}_thumbnail.png"
+        output_path = output_dir / f"{image_path.stem}_thumbnail{image_path.suffix.lower()}"
         
         # 일단 원본 이미지 복사 (나중에 텍스트 오버레이 추가 가능)
         shutil.copy(image_path, output_path)
@@ -306,22 +326,21 @@ JSON 형식으로 응답:
     
     def create_video_with_did(self, image_path, script_text, voice_id):
         """D-ID로 비디오 생성"""
-        import requests
-        
         api_key = os.getenv('DID_API_KEY')
         if not api_key:
             print("   ⚠️  D-ID API 키가 없습니다. 시뮬레이션 모드...")
             # 시뮬레이션: 이미지를 비디오로 복사
             output_dir = Path('output/videos')
             output_dir.mkdir(parents=True, exist_ok=True)
-            output_path = output_dir / f"{image_path.stem}_final.mp4"
+            output_path = output_dir / f"{image_path.stem}_preview{image_path.suffix.lower()}"
             
             import shutil
-            shutil.copy(image_path, output_path.with_suffix('.jpg'))
+            shutil.copy(image_path, output_path)
             print("   💡 실제 비디오를 생성하려면 D-ID API 키가 필요합니다.")
-            return str(output_path.with_suffix('.jpg'))
+            return str(output_path)
         
         try:
+            import requests
             # 1. 이미지 업로드 (실제로는 S3나 다른 호스팅 필요)
             print("   📤 이미지 업로드 중...")
             
@@ -353,7 +372,7 @@ JSON 형식으로 응답:
             }
             
             print("   🎬 비디오 생성 요청 중...")
-            response = requests.post(url, json=payload, headers=headers)
+            response = requests.post(url, json=payload, headers=headers, timeout=30)
             response.raise_for_status()
             
             talk_id = response.json()['id']
@@ -369,8 +388,9 @@ JSON 형식으로 응답:
                 
                 status_response = requests.get(
                     f"https://api.d-id.com/talks/{talk_id}",
-                    headers=headers
+                    headers=headers, timeout=30
                 )
+                status_response.raise_for_status()
                 status_data = status_response.json()
                 status = status_data.get('status')
                 
@@ -381,7 +401,10 @@ JSON 형식으로 응답:
                     print("   ✓ 비디오 생성 완료!")
                     
                     # 비디오 다운로드
-                    video_response = requests.get(video_url)
+                    video_response = requests.get(video_url, timeout=60)
+                    video_response.raise_for_status()
+                    if not video_response.content:
+                        raise ValueError("Empty video response")
                     output_dir = Path('output/videos')
                     output_dir.mkdir(parents=True, exist_ok=True)
                     output_path = output_dir / f"{image_path.stem}_final.mp4"
@@ -425,17 +448,15 @@ JSON 형식으로 응답:
         """YouTube 업로드 (시뮬레이션)"""
         print("   💡 실제 업로드를 위해서는 YouTube Data API 설정이 필요합니다.")
         print("   💡 비디오와 썸네일은 output/ 폴더에 저장되었습니다.")
-        return "https://youtube.com/shorts/simulated"
+        return None
     
     def move_to_completed(self, pair):
-        """처리 완료된 파일 이동"""
-        completed_dir = Path('input/completed')
-        completed_dir.mkdir(parents=True, exist_ok=True)
-        
-        import shutil
-        shutil.move(pair['image'], completed_dir / pair['image'].name)
-        shutil.move(pair['script'], completed_dir / pair['script'].name)
-    
+        """Archive each completed pair without overwriting previous jobs."""
+        from workflow_safety import archive_pair
+        target = archive_pair(pair, Path('input/completed'))
+        print(f"   ✓ 보존 위치: {target}")
+        return target
+
     def run(self):
         """메인 실행"""
         print("\n" + "="*60)
@@ -474,17 +495,20 @@ JSON 형식으로 응답:
         print("📊 처리 완료 요약")
         print("="*60)
         for result in results:
-            print(f"\n✅ {result['name']}")
+            marker = "✅" if result['video_ready'] else "⚠️"
+            print(f"\n{marker} {result['name']}")
             print(f"   비디오: {result['video']}")
             print(f"   썸네일: {result['thumbnail']}")
             if result['youtube_url']:
                 print(f"   YouTube: {result['youtube_url']}")
         
         print("\n" + "="*60)
-        print("🎉 모든 처리 완료!")
+        ready_count = sum(result['video_ready'] for result in results)
+        print(f"실제 MP4 저장: {ready_count}/{len(pairs)}건")
         print("="*60)
 
 if __name__ == '__main__':
+    load_local_environment()
     import sys
     
     # 옵션 체크

@@ -1,0 +1,81 @@
+{
+  "max_active_workers": 4,
+  "tasks": [
+    {
+      "id": "web-a",
+      "title": "Review web server input validation",
+      "role": "auto",
+      "targets": [
+        "keyword_selector_web.py"
+      ],
+      "writes": [],
+      "effort": 8,
+      "priority": 90,
+      "status": "pending",
+      "depends_on": [],
+      "acceptance": "Reproduce or document actual validation behavior"
+    },
+    {
+      "id": "web-b",
+      "title": "Review browser rendering",
+      "role": "auto",
+      "targets": [
+        "static/js/script.js"
+      ],
+      "writes": [],
+      "effort": 8,
+      "priority": 90,
+      "status": "pending",
+      "depends_on": [],
+      "acceptance": "Verify actual rendering and escaping"
+    },
+    {
+      "id": "video",
+      "title": "Review output preservation",
+      "role": "auto",
+      "targets": [
+        "shorts_creator.py"
+      ],
+      "writes": [],
+      "effort": 6,
+      "priority": 90,
+      "status": "pending",
+      "depends_on": [],
+      "acceptance": "Review file path regression"
+    },
+    {
+      "id": "qa",
+      "title": "Independent review",
+      "role": "regression-testing",
+      "effort": 6,
+      "priority": 95,
+      "status": "pending",
+      "depends_on": [
+        "web-a",
+        "web-b",
+        "video"
+      ],
+      "reviews": [
+        "web-a",
+        "web-b",
+        "video"
+      ],
+      "acceptance": "Actual evidence from tests"
+    },
+    {
+      "id": "release",
+      "title": "Final audit",
+      "role": "release-verification",
+      "effort": 6,
+      "priority": 100,
+      "status": "pending",
+      "depends_on": [
+        "qa"
+      ],
+      "reviews": [
+        "qa"
+      ],
+      "acceptance": "Check exact evidence and blockers"
+    }
+  ]
+}
