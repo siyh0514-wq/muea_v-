@@ -119,8 +119,13 @@ function plan(roster, snapshot) {
   const employees=[...staff.values()].map(s=>({...s,utilization:s.load/s.capacity}));
   const audited=new Set([...tasks.values()].filter(t=>t.role==='release-verification'&&t.status==='done').flatMap(t=>t.reviews));
   const missing_release_reviews=[...tasks.values()].filter(t=>t.writes.length&&!audited.has(t.id)).map(t=>t.id);
-  const ledger_ready=tasks.size>0&&[...tasks.values()].every(t=>t.status==='done')&&!missing_release_reviews.length;
-  return {status:'plan_only',assignments:assigned,waiting,temporary_hires:hires,employees,missing_release_reviews,ledger_ready,external_verification_required:true,
+  const finalReviews=[...tasks.values()].filter(t=>t.role==='release-verification'&&t.status==='done');
+  const covered=new Set();
+  function cover(id){if(covered.has(id))return;covered.add(id);for(const d of tasks.get(id).depends_on)cover(d);}
+  for(const t of finalReviews)cover(t.id);
+  const missing_final_coverage=[...tasks.keys()].filter(id=>!covered.has(id));
+  const ledger_ready=finalReviews.length>0&&[...tasks.values()].every(t=>t.status==='done')&&!missing_release_reviews.length&&!missing_final_coverage.length;
+  return {status:'plan_only',assignments:assigned,waiting,temporary_hires:hires,employees,missing_release_reviews,missing_final_coverage,ledger_ready,external_verification_required:true,
     summary:{tasks:tasks.size,assigned:assigned.length,running:[...tasks.values()].filter(t=>t.status==='running').length,reported_done:[...tasks.values()].filter(t=>t.status==='done').length,waiting:waiting.length,extra_staff:totalExtra},
     limitations:'Assignments and temporary slots are plans, not agent execution. Done evidence is supplied by caller, not verified here. No cost, provider or publishing permission is granted.'};
 }

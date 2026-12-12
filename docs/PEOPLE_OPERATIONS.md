@@ -46,3 +46,6 @@ No automatic API calls, social posts, credential changes, CI bypass, new subscri
 
 ### 실제 검증 범위
 기존 13개 JS 배정 테스트 + 신규 7개 = 20개를 실제 V8 JavaScript 실행 환경에서 통과했다. Node CLI 및 GitHub CI 전체 실행은 별도 확인이 필요하다. 예시 업무 배정도 실행했다. 실제 직원 프로세스·자동 배포·외부 API는 실행하지 않았다.
+
+### 3차 검수 보완
+읽기 전용 조사만 완료된 장부가 독립 최종 검수 없이 ready가 되는 오류를 재현하고 수정했다. 이제 모든 업무는 완료된 release-verification의 의존성 범위에 포함되어야 한다. 변경 업무의 명시적 검수 요건도 유지한다. 누락된 업무는 missing_final_coverage에 표시된다. 기존 20개와 추가 1개, 총 21개 JavaScript 테스트 통과 (V8 환경). 실제 CI와 외부 실행은 별도 검증 대상이다.
