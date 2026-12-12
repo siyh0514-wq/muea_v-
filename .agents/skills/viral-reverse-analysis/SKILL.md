@@ -15,3 +15,6 @@ Inputs: target brand or topic, platforms, date range (default last 30 days), obj
 
 Output: evidence table, hook/cover/sequence teardown, measured relative performance where possible, three actionable experiments, production handoff.
 Reference: [metric contract](references/metrics.md).
+
+## Employee boundary
+Own strategy synthesis and experiment design. Consume trend-research sources and performance-metrics calculations. Hand copy to creative-copy, rendering to cardnews-production. Do not duplicate their work.

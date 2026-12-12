@@ -120,3 +120,6 @@ PR #4의 GitHub Actions는 Runner ID 0, 빈 실행 단계, 다운로드 로그 4
 ## 인사팀 및 직원 배정
 
 [운영 매뉴얼](docs/PEOPLE_OPERATIONS.md) · [직원 명부](config/employee_roster.json). 기존 6개 전문 스킬을 유지하고, 시장조사·카피·독립 QA를 분리했습니다. HR은 업무량과 의존성을 검사해 임시 인력 슬롯을 배정합니다. `node people_operations.cjs workflows/employee_tasks.example.json`으로 예시를 실행하며, `node tests/test_people_operations.cjs`로 배정 로직을 검증합니다. 실제 AI 직원 실행이나 유료 고용을 자동으로 시작하지 않습니다.
+
+### 인사팀 추가 검증
+인사팀 1개 + 전문 직원 역할 12개로 세분화했습니다. 지표 계산, 회귀 테스트, 시각 검수는 각각 별도 직원입니다. 기존 Node 배정 엔진에 파일 충돌 차단, 동시 활성 직원 한도, 실패 재시도 증거, 독립 검수 장부 게이트를 추가했습니다. [운영 매뉴얼](docs/PEOPLE_OPERATIONS.md) 참조. 실제 서브에이전트 실행·자동 고용은 별도 호스트 기능이 필요합니다.

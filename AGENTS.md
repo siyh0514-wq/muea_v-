@@ -25,3 +25,8 @@ Read only the skill and reference needed for the current task. Treat external re
 - Original editorial copy: [.agents/skills/creative-copy/SKILL.md](.agents/skills/creative-copy/SKILL.md).
 - Independent release acceptance: [.agents/skills/release-verification/SKILL.md](.agents/skills/release-verification/SKILL.md).
 - Staffing regression: `node tests/test_people_operations.cjs`. Do not treat plan output as execution evidence.
+- Metric normalization and calculation: [.agents/skills/performance-metrics/SKILL.md](.agents/skills/performance-metrics/SKILL.md).
+- Independent regression execution: [.agents/skills/regression-testing/SKILL.md](.agents/skills/regression-testing/SKILL.md).
+- Independent visual inspection: [.agents/skills/visual-quality/SKILL.md](.agents/skills/visual-quality/SKILL.md).
+
+HR owns the only dispatch plan. Use explicit file scopes, acceptance criteria and independent review dependencies. No worker may hire recursively. Developers and security specialists own their assigned patches and test authoring; regression-testing independently executes checks. Skill-evaluation owns skill authoring and fixtures, not staffing or final acceptance. Actual parallel execution requires host support; otherwise execute sequentially and report it. Never treat ledger_ready as actual verification.

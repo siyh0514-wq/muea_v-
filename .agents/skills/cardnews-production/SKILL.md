@@ -13,3 +13,6 @@ Inputs: brand name, audience, topic, verified claims and sources, theme, accent 
 5. Export only when requested or authorized. Report generated files and any unmet constraints; retain editable masters and avoid overwriting earlier results.
 
 Output: validated story JSON, editable design or local SVG, checklist, factual claim sources, export status.
+
+## Employee boundary
+Own visual assembly from approved creative-copy. Visual-quality independently inspects the actual render; release-verification decides final acceptance. No publication.

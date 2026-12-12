@@ -73,6 +73,17 @@ def verify(root):
                 seen.add(case_id)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             errors.append(f'{cases.relative_to(root)}: {exc}')
+    roster = root / 'config' / 'employee_roster.json'
+    if roster.is_file():
+        try:
+            raw = json.loads(roster.read_text(encoding='utf-8'))
+            ids = [r['id'] for r in raw['roles']]
+            if len(ids) != len(set(ids)) or set(ids + [raw['manager']]) != names:
+                raise ValueError('Employee roster does not match skill directories')
+            if not (root / 'people_operations.cjs').is_file():
+                raise ValueError('Missing staffing planner')
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            errors.append(f'Employee roster: {exc}')
     if not all(counts.values()):
         errors.append('Missing Python, JSON or skill files; run against the actual repository root')
     return counts, errors

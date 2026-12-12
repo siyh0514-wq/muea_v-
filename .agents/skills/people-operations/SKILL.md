@@ -15,3 +15,6 @@ Own staffing and routing, not domain production, coding, publishing or final QA.
 6. Return a plan with owners, load, waiting reasons, temporary staffing and dependencies. An actual agent host or authorized human must execute assignments. No claim of autonomous parallel execution without runtime evidence.
 
 See [operating manual](../../../docs/PEOPLE_OPERATIONS.md).
+
+## Employee boundaries and review cycle
+Use explicit acceptance, reads, writes, reviews and max_active_workers. Only HR plans additional qualified slots. Each worker handles its sequence serially; independent workers may execute concurrently only when the host supports actual subagents. Otherwise execute inline and disclose. Do not assign overlapping file scopes. Split metric calculation, regression execution and visual inspection into their dedicated roles. Record exact revision and real evidence, invalidate affected downstream reviews after fixes. After three failed attempts escalate; do not rename tasks to evade the cap. ledger_ready is not execution or CI proof.

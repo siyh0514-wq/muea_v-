@@ -29,3 +29,20 @@ Stars are a popularity snapshot, not adoption or quality. This is original imple
 ## Safety and delivery
 
 No automatic API calls, social posts, credential changes, CI bypass, new subscriptions or autonomous agent spawning. Use independent QA and real test evidence. Existing GitHub runner issue remains a separate administrative blocker. The planner allocates work only; persistent distributed execution, real agent hiring and automatic retry execution are not implemented.
+
+## 2차 비판적 감사 및 개선 (2026-12-12)
+기존 인사팀과 9개 전문 역할을 유지하고 performance-metrics, regression-testing, visual-quality를 추가했다. 총 13개 스킬(인사팀 1, 전문 역할 12). 기존 배정 코드에서 같은 경로를 수정하는 두 업무가 동시에 배정되는 결함을 실제 재현했다. 최종 독립 검수 장부 게이트도 없었다. 두 문제를 수정하고 기존 테스트를 보존했다.
+
+- reads/writes: 단일 저장소 기준 정규 상대 경로. 동일 경로 및 상하위 경로의 읽기/쓰기 충돌은 대기 처리한다. 대소문자는 충돌 비교에만 정규화한다. 검수 업무는 검수 대상의 쓰기 경로를 자동 읽기 잠금으로 포함한다. 이 기능은 계획 단계의 충돌 검사이며 OS 권한 강제가 아니다.
+- acceptance: 업무별 합격 기준. 기존 입력은 역할의 output을 기본값으로 사용한다. reviews: 독립 검수의 직접 선행 업무. 검수 직원은 생산 파일 수정 금지.
+- max_active_workers: 기본 8, 예시 4, 허용 1–20. 같은 우선순위에서는 현재 역할 업무량이 적은 쪽을 우선한다. 기존 8점/직원, 추가 슬롯 역할당 1개·전체 3개 제한 유지. 같은 직원에게 배정된 여러 업무는 sequence 순서대로 실행하며 동시에 실행하지 않는다.
+- failed: 실패 증거와 시도 횟수 필수. 3회 제한 유지. 재시도는 새로운 근거 또는 수정 가설이 있을 때만 실제 수행한다. 하위 검수는 수정 시 무효화하고 재실행한다.
+- ledger_ready: 모든 업무가 done이고 쓰기 업무마다 release-verification의 명시적 완료 검수가 있을 때만 true. 장부의 증거는 호출자가 공급하며 실제 실행·CI 검증을 대체하지 않는다. 외부 검증과 사용자 승인 필수.
+
+### 추가 역분석 근거
+- [Superpowers parallel dispatch](https://github.com/obra/superpowers/blob/main/skills/dispatching-parallel-agents/SKILL.md), blob 3fa091b348bbe0a18eaa0e17e9092c97f7005cbe: 독립 업무, 제한된 소유 범위. [subagent-driven development](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md), blob a58a66434953139af6c04fde9afd69028f96eb80: 구현과 검수 분리. GitHub API 336,515 stars, MIT.
+- [wshobson/agents task coordination](https://github.com/wshobson/agents/blob/main/plugins/agent-teams/skills/task-coordination-strategies/SKILL.md), blob d1bb370779a10c6177f58453d67bb318c8b3705d: 의존성·파일 소유·합격 기준. [team composition](https://github.com/wshobson/agents/blob/main/plugins/agent-teams/skills/team-composition-patterns/SKILL.md), blob fc9ae1c523630d9ac00c692d17c0a101c0523d85: 최소 팀과 전문화. GitHub API 43,471 stars, MIT.
+- Stars는 2026-12-12 조회 시점의 관심 지표이며 성능이나 실제 설치량이 아니다. 원본 코드를 복제하지 않고 기존 시스템에 구조를 적용했다.
+
+### 실제 검증 범위
+기존 13개 JS 배정 테스트 + 신규 7개 = 20개를 실제 V8 JavaScript 실행 환경에서 통과했다. Node CLI 및 GitHub CI 전체 실행은 별도 확인이 필요하다. 예시 업무 배정도 실행했다. 실제 직원 프로세스·자동 배포·외부 API는 실행하지 않았다.
