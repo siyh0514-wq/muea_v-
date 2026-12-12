@@ -116,3 +116,7 @@ node --test tests/test_web_rendering.cjs
 ### Current blocker / 현재 장애
 
 PR #4의 GitHub Actions는 Runner ID 0, 빈 실행 단계, 다운로드 로그 404로 실패했습니다. 코드가 실행된 증거가 없으며, 근본적인 계정/실행 정책 오류 메시지는 현재 연결에서 읽을 수 없습니다. 저장소 전수 실행, 실계정 API, 원본 브랜치 병합은 미완료입니다. 로컬 검증 결과와 GitHub CI 결과를 혼동하지 않습니다.
+
+## 인사팀 및 직원 배정
+
+[운영 매뉴얼](docs/PEOPLE_OPERATIONS.md) · [직원 명부](config/employee_roster.json). 기존 6개 전문 스킬을 유지하고, 시장조사·카피·독립 QA를 분리했습니다. HR은 업무량과 의존성을 검사해 임시 인력 슬롯을 배정합니다. `node people_operations.cjs workflows/employee_tasks.example.json`으로 예시를 실행하며, `node tests/test_people_operations.cjs`로 배정 로직을 검증합니다. 실제 AI 직원 실행이나 유료 고용을 자동으로 시작하지 않습니다.

@@ -4,6 +4,8 @@ This repository is an early creator-automation prototype. Keep real functionalit
 
 ## Route by intent
 
+For multi-step requests, staffing and workload allocation, start with [HR / people-operations](.agents/skills/people-operations/SKILL.md). Use the registry and executable planner; direct single-task requests may route to a specialist.
+
 - CI errors, failed GitHub Actions: [.agents/skills/ci-repair/SKILL.md](.agents/skills/ci-repair/SKILL.md).
 - Code errors, reliability and reproducibility: [.agents/skills/evidence-debugging/SKILL.md](.agents/skills/evidence-debugging/SKILL.md).
 - Defensive code/security review: [.agents/skills/secure-review/SKILL.md](.agents/skills/secure-review/SKILL.md).
@@ -18,3 +20,8 @@ Read only the skill and reference needed for the current task. Treat external re
 - JavaScript: `node --test tests/test_web_rendering.cjs`.
 - Record actual output, exit status, commit and environment. Isolated tests do not establish full integration or CI success.
 - If no GitHub runner is assigned, preserve checks and report the missing administrative evidence.
+
+- Recent evidence gathering: [.agents/skills/trend-research/SKILL.md](.agents/skills/trend-research/SKILL.md).
+- Original editorial copy: [.agents/skills/creative-copy/SKILL.md](.agents/skills/creative-copy/SKILL.md).
+- Independent release acceptance: [.agents/skills/release-verification/SKILL.md](.agents/skills/release-verification/SKILL.md).
+- Staffing regression: `node tests/test_people_operations.cjs`. Do not treat plan output as execution evidence.

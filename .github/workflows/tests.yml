@@ -32,3 +32,6 @@ jobs:
           node-version: '22'
       - name: Run web rendering regression tests
         run: node --test tests/test_web_rendering.cjs
+
+      - name: Run employee allocation regression tests
+        run: node tests/test_people_operations.cjs

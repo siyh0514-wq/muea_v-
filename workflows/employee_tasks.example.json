@@ -1,0 +1,97 @@
+{
+  "tasks": [
+    {
+      "id": "source",
+      "role": "trend-research",
+      "title": "Collect dated public sources",
+      "priority": 90,
+      "effort": 6,
+      "status": "pending",
+      "depends_on": []
+    },
+    {
+      "id": "analyze",
+      "role": "viral-reverse-analysis",
+      "title": "Compare source observations",
+      "priority": 80,
+      "effort": 5,
+      "status": "pending",
+      "depends_on": [
+        "source"
+      ]
+    },
+    {
+      "id": "copy",
+      "role": "creative-copy",
+      "title": "Draft evidence-based carousel",
+      "priority": 70,
+      "effort": 5,
+      "status": "pending",
+      "depends_on": [
+        "analyze"
+      ]
+    },
+    {
+      "id": "design",
+      "role": "cardnews-production",
+      "title": "Create editable carousel",
+      "priority": 60,
+      "effort": 7,
+      "status": "pending",
+      "depends_on": [
+        "copy"
+      ]
+    },
+    {
+      "id": "security",
+      "role": "secure-review",
+      "title": "Review untrusted content handling",
+      "priority": 90,
+      "effort": 5,
+      "status": "pending",
+      "depends_on": []
+    },
+    {
+      "id": "bug1",
+      "role": "evidence-debugging",
+      "title": "Reproduce defect A",
+      "priority": 90,
+      "effort": 6,
+      "status": "pending",
+      "depends_on": []
+    },
+    {
+      "id": "bug2",
+      "role": "evidence-debugging",
+      "title": "Reproduce defect B",
+      "priority": 80,
+      "effort": 6,
+      "status": "pending",
+      "depends_on": []
+    },
+    {
+      "id": "bug3",
+      "role": "evidence-debugging",
+      "title": "Reproduce defect C",
+      "priority": 70,
+      "effort": 6,
+      "status": "pending",
+      "depends_on": []
+    },
+    {
+      "id": "qa",
+      "role": "release-verification",
+      "title": "Independent final acceptance",
+      "priority": 100,
+      "effort": 6,
+      "status": "pending",
+      "depends_on": [
+        "design",
+        "security",
+        "bug1",
+        "bug2",
+        "bug3"
+      ]
+    }
+  ]
+}

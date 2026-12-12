@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "manager": "people-operations",
+  "unit": "estimated effort points per planning cycle, not hours or money",
+  "policy": {
+    "max_extra_staff": 3,
+    "max_extra_per_role": 1,
+    "max_attempts": 3
+  },
+  "roles": [
+    {
+      "id": "ci-repair",
+      "department": "인프라 운영팀",
+      "duty": "GitHub Actions 실행 장애 진단",
+      "output": "실패 로그·실행 서버·정책 증거",
+      "capacity": 8
+    },
+    {
+      "id": "evidence-debugging",
+      "department": "개발팀",
+      "duty": "코드 결함 재현 및 최소 수정",
+      "output": "재현 사례·패치·회귀 테스트",
+      "capacity": 8
+    },
+    {
+      "id": "secure-review",
+      "department": "정보보안팀",
+      "duty": "권한·입력·파일·의존성 보안 검토",
+      "output": "취약점 근거·보안 수정 요구",
+      "capacity": 8
+    },
+    {
+      "id": "trend-research",
+      "department": "시장조사팀",
+      "duty": "최신 공개 자료·콘텐츠·스킬 조사",
+      "output": "날짜·출처·관측값 원본",
+      "capacity": 8
+    },
+    {
+      "id": "viral-reverse-analysis",
+      "department": "데이터분석팀",
+      "duty": "관측 데이터 비교·성과 역분석",
+      "output": "비교표·검증 가능한 가설",
+      "capacity": 8
+    },
+    {
+      "id": "creative-copy",
+      "department": "콘텐츠기획팀",
+      "duty": "근거에 맞는 후킹·카피·대본 설계",
+      "output": "검토 가능한 원고·스토리 JSON",
+      "capacity": 8
+    },
+    {
+      "id": "cardnews-production",
+      "department": "디자인팀",
+      "duty": "Figma·SVG 카드뉴스 제작 및 시각 검사",
+      "output": "편집 가능한 결과물·레이아웃 확인",
+      "capacity": 8
+    },
+    {
+      "id": "skill-evaluation",
+      "department": "인재교육팀",
+      "duty": "스킬 구조·평가 사례·교육 및 개선",
+      "output": "스킬 변경·평가 기록",
+      "capacity": 8
+    },
+    {
+      "id": "release-verification",
+      "department": "독립 품질관리팀",
+      "duty": "결과물 검수·회귀검증·출시 여부 판정",
+      "output": "실행 증거·미해결 결함·승인 요청",
+      "capacity": 8
+    }
+  ]
+}
