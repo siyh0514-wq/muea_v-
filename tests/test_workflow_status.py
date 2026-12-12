@@ -22,6 +22,25 @@ class WorkflowStatusTests(unittest.TestCase):
     def test_unimplemented_upload_does_not_return_fake_url(self):
         self.assertIsNone(self.app.upload_to_youtube("video.mp4", "thumb.png", {}))
 
+    def test_offline_preview_and_thumbnail_preserve_extension(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            original = Path.cwd()
+            try:
+                os.chdir(root)
+                for extension in (".png", ".jpg"):
+                    source = root / ("sample" + extension)
+                    source.write_bytes(b"fixture")
+                    with patch.dict(os.environ, {"DID_API_KEY": ""}):
+                        preview = Path(self.app.create_video_with_did(source, "Demo", "voice"))
+                    thumb = Path(self.app.create_thumbnail(source, {}))
+                    for output in (preview, thumb):
+                        self.assertEqual(output.suffix, extension)
+                        self.assertEqual(output.read_bytes(), source.read_bytes())
+                    self.assertTrue(source.exists())
+            finally:
+                os.chdir(original)
+
     def test_preview_and_failure_preserve_inputs(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
