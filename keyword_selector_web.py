@@ -1,111 +1,96 @@
 #!/usr/bin/env python3
-"""
-웹 기반 키워드 선택 인터페이스
-Flask 서버로 클릭 가능한 UI 제공
-"""
-
-import os
-import json
+"""Local web-based keyword selection interface."""
 import webbrowser
-from pathlib import Path
 from flask import Flask, render_template, request, jsonify
 from keyword_selector import KeywordSelector
+from workflow_safety import AnalysisStore, validate_selection
 
 app = Flask(__name__)
+app.config['MAX_CONTENT_LENGTH'] = 128 * 1024
 selector = KeywordSelector()
+analysis_store = AnalysisStore(limit=32, ttl=1800)
 
-# 현재 분석 결과를 저장할 전역 변수
-current_analysis = None
-current_topic = None
 
 @app.route('/')
 def index():
-    """메인 페이지"""
     return render_template('index.html')
+
 
 @app.route('/analyze', methods=['POST'])
 def analyze():
-    """주제 분석 API"""
-    global current_analysis, current_topic
-    
-    data = request.json
-    topic = data.get('topic', '')
-    
-    if not topic:
-        return jsonify({'error': '주제를 입력하세요'}), 400
-    
-    current_topic = topic
-    
-    # AI 분석 수행
-    print(f"🔍 '{topic}' 분석 중...")
-    current_analysis = selector.analyze_topic(topic)
-    
-    return jsonify(current_analysis)
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({'error': 'JSON 객체를 입력하세요'}), 400
+    topic = data.get('topic')
+    if not isinstance(topic, str) or not topic.strip() or len(topic) > 500:
+        return jsonify({'error': '1~500자의 주제를 입력하세요'}), 400
+    try:
+        result = selector.analyze_topic(topic.strip())
+        required = ('main_keyword', 'core_needs', 'high_revenue_keywords',
+                    'longtail_keywords', 'recommended_titles', 'content_strategy')
+        if not isinstance(result, dict) or any(k not in result for k in required):
+            raise ValueError('Invalid analysis schema')
+        for k in ('core_needs', 'high_revenue_keywords', 'longtail_keywords', 'recommended_titles'):
+            if not isinstance(result[k], list):
+                raise ValueError('Invalid analysis list')
+        if not result['recommended_titles'] or not isinstance(result['content_strategy'], dict):
+            raise ValueError('Incomplete analysis')
+        for kw in result['high_revenue_keywords']:
+            if not isinstance(kw, dict) or not isinstance(kw.get('keyword'), str):
+                raise ValueError('Invalid keyword')
+        for title in result['recommended_titles']:
+            if not isinstance(title, dict) or not isinstance(title.get('title'), str):
+                raise ValueError('Invalid title')
+        if any(not isinstance(kw, str) for kw in result['longtail_keywords']):
+            raise ValueError('Invalid longtail keyword')
+        token = analysis_store.put(result)
+        response = jsonify({**result, '_analysis_id': token})
+        response.headers['Cache-Control'] = 'no-store'
+        return response
+    except Exception:
+        return jsonify({'error': '분석 결과 생성 또는 검증 실패'}), 502
+
 
 @app.route('/generate', methods=['POST'])
 def generate_script():
-    """선택된 키워드로 스크립트 생성 API"""
-    global current_analysis, current_topic
-    
-    if not current_analysis:
-        return jsonify({'error': '먼저 주제를 분석하세요'}), 400
-    
-    data = request.json
-    selected_keyword_indices = data.get('keywords', [])
-    selected_title_index = data.get('title', 0)
-    
-    # 키워드 추출
-    all_keywords = []
-    for kw in current_analysis['high_revenue_keywords']:
-        all_keywords.append(kw['keyword'])
-    all_keywords.extend(current_analysis['longtail_keywords'])
-    
-    selected_keywords = [all_keywords[i] for i in selected_keyword_indices if i < len(all_keywords)]
-    
-    # 제목 추출
-    titles = current_analysis['recommended_titles']
-    if selected_title_index < len(titles):
-        selected_title = titles[selected_title_index]['title']
-    else:
-        selected_title = titles[0]['title']
-    
-    # 선택 결과
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({'error': 'JSON 객체를 입력하세요'}), 400
+    analysis = analysis_store.get(data.get('analysis_id'))
+    if analysis is None:
+        return jsonify({'error': '분석이 없거나 만료되었습니다. 다시 분석하세요'}), 400
+    try:
+        keywords, title = validate_selection(analysis, data.get('keywords'), data.get('title'))
+    except (ValueError, TypeError, KeyError):
+        return jsonify({'error': '올바른 키워드와 제목을 선택하세요'}), 400
     selection_result = {
-        'selected_keywords': selected_keywords,
-        'selected_title': selected_title,
-        'main_keyword': current_analysis['main_keyword'],
-        'content_strategy': current_analysis['content_strategy'],
+        'selected_keywords': keywords,
+        'selected_title': title,
+        'main_keyword': analysis['main_keyword'],
+        'content_strategy': analysis['content_strategy'],
         'auto_generate': True
     }
-    
-    # 스크립트 생성
-    print("\n🎬 YouTube 숏폼 스크립트 생성 중...")
-    script_data = selector.generate_script_from_selection(selection_result)
-    
-    # 저장
-    script_path = selector.save_script(script_data)
-    
-    return jsonify({
-        'success': True,
-        'script_path': script_path,
-        'script_data': script_data
-    })
+    try:
+        script_data = selector.generate_script_from_selection(selection_result)
+        if not isinstance(script_data, dict) or not isinstance(script_data.get('title'), str) or not isinstance(script_data.get('script_text'), str) or not isinstance(script_data.get('hashtags'), list):
+            raise ValueError('Invalid script schema')
+        script_path = selector.save_script(script_data)
+        response = jsonify({'success': True, 'script_path': script_path, 'script_data': script_data})
+        response.headers['Cache-Control'] = 'no-store'
+        return response
+    except Exception:
+        return jsonify({'error': '스크립트 생성 또는 저장 실패'}), 502
+
 
 def run_web_ui(port=5000, debug=False):
-    """웹 UI 실행"""
-    print("\n" + "="*80)
-    print("🌐 웹 기반 키워드 선택 시스템")
-    print("="*80)
-    print(f"\n브라우저에서 http://localhost:{port} 을 열어주세요")
-    print("자동으로 브라우저가 열립니다...\n")
-    
-    # 브라우저 자동 열기
+    """Run locally only. Do not expose the unauthenticated development server."""
+    print(f'브라우저에서 http://127.0.0.1:{port} 을 열어주세요')
     try:
-        webbrowser.open(f'http://localhost:{port}')
-    except:
+        webbrowser.open(f'http://127.0.0.1:{port}')
+    except Exception:
         pass
-    
-    app.run(host='0.0.0.0', port=port, debug=debug)
+    app.run(host='127.0.0.1', port=port, debug=debug)
+
 
 if __name__ == '__main__':
     run_web_ui()

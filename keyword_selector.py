@@ -587,21 +587,11 @@ JSON 형식으로 응답:
         }
     
     def save_script(self, script_data, filename=None):
-        """스크립트를 JSON 파일로 저장"""
-        scripts_dir = Path('input/scripts')
-        scripts_dir.mkdir(parents=True, exist_ok=True)
-        
-        if not filename:
-            timestamp = time.strftime('%Y%m%d_%H%M%S')
-            filename = f"keyword_selected_{timestamp}.json"
-        
-        filepath = scripts_dir / filename
-        
-        with open(filepath, 'w', encoding='utf-8') as f:
-            json.dump(script_data, f, ensure_ascii=False, indent=2)
-        
+        """Save JSON exclusively; do not overwrite previous work."""
+        from workflow_safety import save_unique_script
+        filepath = save_unique_script(Path('input/scripts'), script_data, filename)
         print(f"\n✅ 스크립트 저장 완료: {filepath}")
-        return str(filepath)
+        return filepath
 
 
 def run_keyword_selector():

@@ -451,14 +451,12 @@ JSON 형식으로 응답:
         return None
     
     def move_to_completed(self, pair):
-        """처리 완료된 파일 이동"""
-        completed_dir = Path('input/completed')
-        completed_dir.mkdir(parents=True, exist_ok=True)
-        
-        import shutil
-        shutil.move(pair['image'], completed_dir / pair['image'].name)
-        shutil.move(pair['script'], completed_dir / pair['script'].name)
-    
+        """Archive each completed pair without overwriting previous jobs."""
+        from workflow_safety import archive_pair
+        target = archive_pair(pair, Path('input/completed'))
+        print(f"   ✓ 보존 위치: {target}")
+        return target
+
     def run(self):
         """메인 실행"""
         print("\n" + "="*60)

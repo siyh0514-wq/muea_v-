@@ -3,6 +3,13 @@ let analysisResult = null;
 let selectedKeywords = new Set();
 let selectedTitle = null;
 
+// All model-generated and user-derived values placed in HTML text contexts
+// must be escaped. Static template markup remains unchanged.
+function escapeHtml(value) {
+    const entities = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'};
+    return String(value ?? '').replace(/[&<>"']/g, ch => entities[ch]);
+}
+
 // 주제 분석
 async function analyzeTopic() {
     const topicInput = document.getElementById('topic-input');
@@ -33,6 +40,9 @@ async function analyzeTopic() {
         }
         
         analysisResult = await response.json();
+        selectedKeywords.clear();
+        selectedTitle = null;
+        document.getElementById('selection-summary').style.display = 'none';
         
         // 결과 표시
         displayResults();
@@ -86,9 +96,9 @@ function displayResults() {
     // 4. 본문 구성 전략
     const strategy = analysisResult.content_strategy;
     document.getElementById('content-strategy').innerHTML = `
-        <p><strong>서론:</strong> ${strategy.intro}</p>
-        <p><strong>본론:</strong> ${strategy.body}</p>
-        <p><strong>결론:</strong> ${strategy.conclusion}</p>
+        <p><strong>서론:</strong> ${escapeHtml(strategy.intro)}</p>
+        <p><strong>본론:</strong> ${escapeHtml(strategy.body)}</p>
+        <p><strong>결론:</strong> ${escapeHtml(strategy.conclusion)}</p>
     `;
 }
 
@@ -99,11 +109,11 @@ function createKeywordCard(keyword, type, competition, cpc, index) {
     card.dataset.index = index;
     
     card.innerHTML = `
-        <h3>${keyword}</h3>
+        <h3>${escapeHtml(keyword)}</h3>
         <div class="keyword-meta">
-            <span class="badge badge-type">${type}</span>
-            <span class="badge badge-competition">경쟁도: ${competition}</span>
-            <span class="badge badge-cpc">CPC: ${cpc}</span>
+            <span class="badge badge-type">${escapeHtml(type)}</span>
+            <span class="badge badge-competition">경쟁도: ${escapeHtml(competition)}</span>
+            <span class="badge badge-cpc">CPC: ${escapeHtml(cpc)}</span>
         </div>
     `;
     
@@ -121,10 +131,10 @@ function createTitleCard(title, hook, ctrScore, index) {
     card.dataset.index = index;
     
     card.innerHTML = `
-        <span class="ctr-score">${ctrScore}/100</span>
-        <h3>${title}</h3>
+        <span class="ctr-score">${escapeHtml(ctrScore)}/100</span>
+        <h3>${escapeHtml(title)}</h3>
         <div class="title-meta">
-            <span>🎣 훅킹 요소: ${hook}</span>
+            <span>🎣 훅킹 요소: ${escapeHtml(hook)}</span>
         </div>
     `;
     
@@ -230,6 +240,7 @@ async function generateScript() {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
+                analysis_id: analysisResult._analysis_id,
                 keywords: Array.from(selectedKeywords),
                 title: selectedTitle
             })
@@ -261,19 +272,19 @@ function displayComplete(result) {
     
     document.getElementById('script-result').innerHTML = `
         <h4>📁 저장 위치</h4>
-        <p><strong>${result.script_path}</strong></p>
+        <p><strong>${escapeHtml(result.script_path)}</strong></p>
         
         <h4>📝 생성된 제목</h4>
-        <p>${scriptData.title}</p>
+        <p>${escapeHtml(scriptData.title)}</p>
         
         <h4>🎬 대본</h4>
-        <p>${scriptData.script_text}</p>
+        <p>${escapeHtml(scriptData.script_text)}</p>
         
         <h4>⏱️ 예상 시간</h4>
-        <p>${scriptData.duration}초</p>
+        <p>${escapeHtml(scriptData.duration)}초</p>
         
         <h4>#️⃣ 해시태그</h4>
-        <p>${scriptData.hashtags.join(' ')}</p>
+        <p>${escapeHtml(scriptData.hashtags.join(' '))}</p>
         
         <h4>📌 다음 단계</h4>
         <p>1. 이미지를 준비하세요 (제품 사진 또는 관련 이미지)</p>
