@@ -20,6 +20,11 @@ const cases=[
 ['read-only independent review allowed',()=>{const r=route(roster,catalog,{tasks:[task('x',['a.js'],[],{role:reviewer,depends_on:['up']})]});check(r.tasks[0].role===reviewer&&!r.tasks[0].writes.length,'reviewer');}],
 ['input immutable',()=>{const q={tasks:[task('x',['a.js'],['a.js'])]},before=JSON.stringify(q);route(roster,catalog,q);check(JSON.stringify(q)===before,'mutation');}]
 ];
+cases.push(
+['specialist review queue uses exact reviewer and file paths',()=>{const c={version:1,files:[{...entry('a.js',role),reviewer:'security-quality'},{...entry('b.js',role),reviewer:'documentation-quality'},{...entry('c.py',other)}]};const q=auditQueue(roster,c);for(const f of c.files){check(q.tasks.some(t=>t.role===f.reviewer&&t.reads?.includes(f.path)&&t.id.startsWith('qa-')),'wrong reviewer');}check(!plan(roster,route(roster,c,q)).ledger_ready,'not executed');}],
+['reject unrelated target employee and QA owner',()=>{rejects(()=>route(roster,catalog,{tasks:[task('x',['a.js'],[],{role:other})]}));rejects(()=>validateCatalog(roster,{version:1,files:[entry('a.js','security-quality')]}));}],
+['independent QA cannot write through generic planner',()=>{rejects(()=>plan(roster,{tasks:[task('a',[],[],{role}),task('q',[],['a.js'],{role:'security-quality',depends_on:['a']})]}));}]
+);
 function selfTest(){return cases.map(([name,fn])=>{fn();return name;});}
 module.exports={selfTest};
 if(require.main===module)console.log(selfTest().length+' file staffing tests passed');

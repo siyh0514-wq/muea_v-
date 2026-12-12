@@ -176,6 +176,34 @@
       "duty": "회귀 테스트 작성 및 구조 검증 코드 유지",
       "output": "추가 테스트·실패 재현·실행 명령",
       "capacity": 8
+    },
+    {
+      "id": "skill-contract-engineering",
+      "department": "스킬 운영 기술팀",
+      "duty": "개발·보안·인사·검수 스킬의 권한 경계 및 업무 계약 유지",
+      "output": "스킬 계약 변경과 독립 검증 요청",
+      "capacity": 8
+    },
+    {
+      "id": "technical-documentation",
+      "department": "기술문서팀",
+      "duty": "설치·API·웹 UI·워크플로 기술 가이드 관리",
+      "output": "코드와 일치하는 기술 안내·경로 증거",
+      "capacity": 8
+    },
+    {
+      "id": "security-quality",
+      "department": "독립 보안검수팀",
+      "duty": "보안 경계 및 패치 증거 독립 검수",
+      "output": "취약점 재현·수정 결과 판정",
+      "capacity": 8
+    },
+    {
+      "id": "documentation-quality",
+      "department": "독립 문서검수팀",
+      "duty": "기존 README와 기술 가이드 보존·사실·링크 검수",
+      "output": "원문 대조·링크·미검증 표시 판정",
+      "capacity": 8
     }
   ]
 }

@@ -3,7 +3,7 @@
 const ID = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/;
 const integer = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
 function insist(ok, message) { if (!ok) throw new Error(message); }
-const REVIEWERS=new Set(['regression-testing','visual-quality','release-verification']);
+const REVIEWERS=new Set(['regression-testing','visual-quality','release-verification','security-quality','documentation-quality']);
 function pathList(value) {
   insist(Array.isArray(value) && value.length<=100,'Invalid file scope');
   for(const p of value) {

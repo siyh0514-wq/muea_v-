@@ -3,11 +3,25 @@
   "scope": "tracked files at rollout revision; register every future file",
   "files": [
     {
+      "path": "__pycache__/keyword_selector_web.cpython-312.pyc",
+      "owner": "artifact-custody",
+      "reviewer": "security-quality",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "__pycache__/keyword_selector.cpython-312.pyc",
+      "owner": "artifact-custody",
+      "reviewer": "security-quality",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
       "path": ".agents/skills/artifact-custody/SKILL.md",
-      "owner": "skill-evaluation",
+      "owner": "skill-contract-engineering",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
       "path": ".agents/skills/cardnews-production/SKILL.md",
@@ -18,17 +32,17 @@
     },
     {
       "path": ".agents/skills/ci-repair/SKILL.md",
-      "owner": "skill-evaluation",
+      "owner": "skill-contract-engineering",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
       "path": ".agents/skills/configuration-engineering/SKILL.md",
-      "owner": "skill-evaluation",
+      "owner": "skill-contract-engineering",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
       "path": ".agents/skills/creative-copy/SKILL.md",
@@ -39,10 +53,10 @@
     },
     {
       "path": ".agents/skills/dependency-maintenance/SKILL.md",
-      "owner": "skill-evaluation",
+      "owner": "skill-contract-engineering",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
       "path": ".agents/skills/documentation-maintenance/SKILL.md",
@@ -52,32 +66,39 @@
       "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
     },
     {
-      "path": ".agents/skills/evidence-debugging/SKILL.md",
+      "path": ".agents/skills/documentation-quality/SKILL.md",
       "owner": "skill-evaluation",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain role contract and verify independent duties"
+    },
+    {
+      "path": ".agents/skills/evidence-debugging/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
       "path": ".agents/skills/keyword-engineering/SKILL.md",
-      "owner": "skill-evaluation",
+      "owner": "skill-contract-engineering",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
       "path": ".agents/skills/localization-engineering/SKILL.md",
-      "owner": "skill-evaluation",
+      "owner": "skill-contract-engineering",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
       "path": ".agents/skills/people-operations/SKILL.md",
-      "owner": "skill-evaluation",
+      "owner": "skill-contract-engineering",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
       "path": ".agents/skills/performance-metrics/SKILL.md",
@@ -88,34 +109,55 @@
     },
     {
       "path": ".agents/skills/pipeline-engineering/SKILL.md",
-      "owner": "skill-evaluation",
+      "owner": "skill-contract-engineering",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
       "path": ".agents/skills/regression-testing/SKILL.md",
-      "owner": "skill-evaluation",
+      "owner": "skill-contract-engineering",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
       "path": ".agents/skills/release-verification/SKILL.md",
-      "owner": "skill-evaluation",
+      "owner": "skill-contract-engineering",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
-    },
-    {
-      "path": ".agents/skills/secure-review/SKILL.md",
-      "owner": "skill-evaluation",
-      "reviewer": "regression-testing",
-      "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
       "path": ".agents/skills/secure-review/references/checklist.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/secure-review/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/security-quality/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain role contract and verify independent duties"
+    },
+    {
+      "path": ".agents/skills/skill-contract-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain role contract and verify independent duties"
+    },
+    {
+      "path": ".agents/skills/skill-evaluation/evals/cases.json",
       "owner": "skill-evaluation",
       "reviewer": "regression-testing",
       "mode": "maintain",
@@ -129,25 +171,25 @@
       "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
     },
     {
-      "path": ".agents/skills/skill-evaluation/evals/cases.json",
-      "owner": "skill-evaluation",
+      "path": ".agents/skills/staffing-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
-      "path": ".agents/skills/staffing-engineering/SKILL.md",
+      "path": ".agents/skills/technical-documentation/SKILL.md",
       "owner": "skill-evaluation",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain role contract and verify independent duties"
     },
     {
       "path": ".agents/skills/test-engineering/SKILL.md",
-      "owner": "skill-evaluation",
+      "owner": "skill-contract-engineering",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
       "path": ".agents/skills/trend-research/SKILL.md",
@@ -158,6 +200,13 @@
     },
     {
       "path": ".agents/skills/video-engineering/SKILL.md",
+      "owner": "skill-contract-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
+    },
+    {
+      "path": ".agents/skills/viral-reverse-analysis/references/metrics.md",
       "owner": "skill-evaluation",
       "reviewer": "regression-testing",
       "mode": "maintain",
@@ -165,13 +214,6 @@
     },
     {
       "path": ".agents/skills/viral-reverse-analysis/SKILL.md",
-      "owner": "skill-evaluation",
-      "reviewer": "regression-testing",
-      "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
-    },
-    {
-      "path": ".agents/skills/viral-reverse-analysis/references/metrics.md",
       "owner": "skill-evaluation",
       "reviewer": "regression-testing",
       "mode": "maintain",
@@ -186,22 +228,22 @@
     },
     {
       "path": ".agents/skills/web-engineering/SKILL.md",
-      "owner": "skill-evaluation",
+      "owner": "skill-contract-engineering",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
       "path": ".agents/skills/workflow-engineering/SKILL.md",
-      "owner": "skill-evaluation",
+      "owner": "skill-contract-engineering",
       "reviewer": "regression-testing",
       "mode": "maintain",
-      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+      "duty": "Maintain specialized role contracts without expanding privileges; independent regression review"
     },
     {
       "path": ".env.example",
       "owner": "configuration-engineering",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Verify settings schema and placeholder credentials without disclosure"
     },
@@ -215,107 +257,23 @@
     {
       "path": ".gitignore",
       "owner": "dependency-maintenance",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Verify install configuration, dependency and credential safety"
     },
     {
       "path": "AGENTS.md",
       "owner": "skill-evaluation",
-      "reviewer": "release-verification",
+      "reviewer": "regression-testing",
       "mode": "maintain",
       "duty": "Maintain routing and governance without overriding owner approval"
     },
     {
       "path": "API_REQUIREMENT.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
       "mode": "maintain",
       "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "AUTOMATION_STRUCTURE.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "BEST_API_COMBO.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "CONTRIBUTING.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "DEMO_WEB_UI.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "INSTALLATION.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "README.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "SETUP_GUIDE.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "START_NOW.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "SUMMARY.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "WORKFLOW_DIAGRAM.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "__pycache__/keyword_selector.cpython-312.pyc",
-      "owner": "artifact-custody",
-      "reviewer": "secure-review",
-      "mode": "preserve",
-      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
-    },
-    {
-      "path": "__pycache__/keyword_selector_web.cpython-312.pyc",
-      "owner": "artifact-custody",
-      "reviewer": "secure-review",
-      "mode": "preserve",
-      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
     },
     {
       "path": "auto_video_creator.py",
@@ -325,23 +283,37 @@
       "duty": "Verify media/output status, safe files and manual publish boundary"
     },
     {
+      "path": "AUTOMATION_STRUCTURE.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "BEST_API_COMBO.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
       "path": "config/api_keys.json",
       "owner": "configuration-engineering",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Verify settings schema and placeholder credentials without disclosure"
     },
     {
       "path": "config/config.json",
       "owner": "configuration-engineering",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Verify settings schema and placeholder credentials without disclosure"
     },
     {
       "path": "config/did_integration.json",
       "owner": "configuration-engineering",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Verify settings schema and placeholder credentials without disclosure"
     },
@@ -362,7 +334,7 @@
     {
       "path": "config/gemini_config.json",
       "owner": "configuration-engineering",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Verify settings schema and placeholder credentials without disclosure"
     },
@@ -383,86 +355,100 @@
     {
       "path": "config/search_console_integration.json",
       "owner": "configuration-engineering",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Verify settings schema and placeholder credentials without disclosure"
     },
     {
+      "path": "CONTRIBUTING.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
       "path": "demo_output.txt",
       "owner": "artifact-custody",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "preserve",
       "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
     },
     {
+      "path": "DEMO_WEB_UI.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
       "path": "docs/API_SETUP_GUIDE.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "docs/DESCRIPTION_GUIDE.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "docs/FILE_STAFFING.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "docs/KEYWORD_SELECTOR.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "docs/PEOPLE_OPERATIONS.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "docs/QUICK_START.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "docs/SKILL_BENCHMARK_2026-12-12.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "docs/WEB_UI_GUIDE.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
-      "mode": "maintain",
-      "duty": "Preserve content, verify local links and actual implementation"
-    },
-    {
-      "path": "docs/WEB_UI_SCREENSHOTS.md",
-      "owner": "documentation-maintenance",
-      "reviewer": "release-verification",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
       "mode": "maintain",
       "duty": "Preserve content, verify local links and actual implementation"
     },
     {
       "path": "docs/archive/README-original.md",
       "owner": "artifact-custody",
-      "reviewer": "release-verification",
+      "reviewer": "regression-testing",
       "mode": "preserve",
       "duty": "Preserve exact historical README blob"
+    },
+    {
+      "path": "docs/DESCRIPTION_GUIDE.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/FILE_STAFFING.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/KEYWORD_SELECTOR.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/PEOPLE_OPERATIONS.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/QUICK_START.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/SKILL_BENCHMARK_2026-12-12.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/WEB_UI_GUIDE.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/WEB_UI_SCREENSHOTS.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
     },
     {
       "path": "file_staffing.cjs",
@@ -474,30 +460,44 @@
     {
       "path": "input/completed/test.jpg",
       "owner": "artifact-custody",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "preserve",
       "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
     },
     {
       "path": "input/completed/test.json",
       "owner": "artifact-custody",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "preserve",
       "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
     },
     {
       "path": "input/scripts/examples.json",
       "owner": "artifact-custody",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "preserve",
       "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
     },
     {
       "path": "input/scripts/script_template.json",
       "owner": "artifact-custody",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "preserve",
       "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "INSTALLATION.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "keyword_selector_web.py",
+      "owner": "web-engineering",
+      "reviewer": "security-quality",
+      "mode": "maintain",
+      "duty": "Validate input, rendering, local-only boundary and UI behavior"
     },
     {
       "path": "keyword_selector.py",
@@ -505,13 +505,6 @@
       "reviewer": "regression-testing",
       "mode": "maintain",
       "duty": "Validate keyword schema, selection and unverified metric labels"
-    },
-    {
-      "path": "keyword_selector_web.py",
-      "owner": "web-engineering",
-      "reviewer": "secure-review",
-      "mode": "maintain",
-      "duty": "Validate input, rendering, local-only boundary and UI behavior"
     },
     {
       "path": "main.py",
@@ -530,21 +523,21 @@
     {
       "path": "output/optimized/test_metadata.json",
       "owner": "artifact-custody",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "preserve",
       "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
     },
     {
       "path": "output/thumbnails/test_thumbnail.png",
       "owner": "artifact-custody",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "preserve",
       "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
     },
     {
       "path": "output/videos/test_final.jpg",
       "owner": "artifact-custody",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "preserve",
       "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
     },
@@ -558,28 +551,42 @@
     {
       "path": "prompts/prompts.json",
       "owner": "creative-copy",
-      "reviewer": "release-verification",
+      "reviewer": "regression-testing",
       "mode": "maintain",
       "duty": "Verify prompt schema, factual claims and brand-neutral content"
     },
     {
+      "path": "README.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
       "path": "requirements.txt",
       "owner": "dependency-maintenance",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Verify install configuration, dependency and credential safety"
     },
     {
+      "path": "SETUP_GUIDE.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
       "path": "setup.bat",
       "owner": "dependency-maintenance",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Verify install configuration, dependency and credential safety"
     },
     {
       "path": "setup.sh",
       "owner": "dependency-maintenance",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Verify install configuration, dependency and credential safety"
     },
@@ -593,93 +600,114 @@
     {
       "path": "simple_app.html",
       "owner": "web-engineering",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Validate input, rendering, local-only boundary and UI behavior"
     },
     {
+      "path": "START_NOW.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
       "path": "static/css/style.css",
       "owner": "web-engineering",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Validate input, rendering, local-only boundary and UI behavior"
     },
     {
       "path": "static/js/script.js",
       "owner": "web-engineering",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Validate input, rendering, local-only boundary and UI behavior"
     },
     {
+      "path": "SUMMARY.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
       "path": "templates/index.html",
       "owner": "web-engineering",
-      "reviewer": "secure-review",
+      "reviewer": "security-quality",
       "mode": "maintain",
       "duty": "Validate input, rendering, local-only boundary and UI behavior"
     },
     {
       "path": "tests/test_file_staffing.cjs",
       "owner": "test-engineering",
-      "reviewer": "release-verification",
+      "reviewer": "regression-testing",
       "mode": "maintain",
       "duty": "Retain and strengthen tests; independent regression employee executes them"
     },
     {
       "path": "tests/test_legacy_video_status.py",
       "owner": "test-engineering",
-      "reviewer": "release-verification",
+      "reviewer": "regression-testing",
       "mode": "maintain",
       "duty": "Retain and strengthen tests; independent regression employee executes them"
     },
     {
       "path": "tests/test_output_safety.py",
       "owner": "test-engineering",
-      "reviewer": "release-verification",
+      "reviewer": "regression-testing",
       "mode": "maintain",
       "duty": "Retain and strengthen tests; independent regression employee executes them"
     },
     {
       "path": "tests/test_people_operations.cjs",
       "owner": "test-engineering",
-      "reviewer": "release-verification",
+      "reviewer": "regression-testing",
       "mode": "maintain",
       "duty": "Retain and strengthen tests; independent regression employee executes them"
     },
     {
       "path": "tests/test_verify_project.py",
       "owner": "test-engineering",
-      "reviewer": "release-verification",
+      "reviewer": "regression-testing",
       "mode": "maintain",
       "duty": "Retain and strengthen tests; independent regression employee executes them"
     },
     {
       "path": "tests/test_web_rendering.cjs",
       "owner": "test-engineering",
-      "reviewer": "release-verification",
+      "reviewer": "regression-testing",
       "mode": "maintain",
       "duty": "Retain and strengthen tests; independent regression employee executes them"
     },
     {
       "path": "tests/test_workflow_safety.py",
       "owner": "test-engineering",
-      "reviewer": "release-verification",
+      "reviewer": "regression-testing",
       "mode": "maintain",
       "duty": "Retain and strengthen tests; independent regression employee executes them"
     },
     {
       "path": "tests/test_workflow_status.py",
       "owner": "test-engineering",
-      "reviewer": "release-verification",
+      "reviewer": "regression-testing",
       "mode": "maintain",
       "duty": "Retain and strengthen tests; independent regression employee executes them"
     },
     {
       "path": "verify_project.py",
       "owner": "test-engineering",
-      "reviewer": "release-verification",
+      "reviewer": "regression-testing",
       "mode": "maintain",
       "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "WORKFLOW_DIAGRAM.md",
+      "owner": "technical-documentation",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
     },
     {
       "path": "workflow_safety.py",

@@ -527,7 +527,7 @@ node tests/test_people_operations.cjs
 
 ## 파일별 전문 직원 배정 (현재 조직)
 
-위 기존 13개 역할 안내는 이전 단계 기록입니다. 파일별 전문 직원 12개를 추가하여 현재 인사팀 1개 + 전문 직원 24개, 총 25개 역할입니다. [최신 직원 명부](config/employee_roster.json)와 [파일별 전담 직원 명부](config/file_ownership.json), [운영 및 조사 보고서](docs/FILE_STAFFING.md)가 현재 기준입니다.
+위 기존 13개 역할 안내는 이전 단계 기록입니다. 파일별 전담 역할과 검수 직무를 추가하여 현재 인사팀 1개 + 전문 직원 28개, 총 29개 역할입니다. [최신 직원 명부](config/employee_roster.json)와 [파일별 전담 직원 명부](config/file_ownership.json), [운영 및 조사 보고서](docs/FILE_STAFFING.md)가 현재 기준입니다.
 
 ```bash
 node file_staffing.cjs --check
@@ -536,3 +536,8 @@ node file_staffing.cjs workflows/file_staffing.example.json
 node tests/test_file_staffing.cjs
 ``
 각 파일에 적합한 직원 스킬을 연결하며, 인사팀은 독립 작업의 과부하 시 같은 전문 직무의 추가 슬롯을 배정합니다. 실제 AI 직원 프로세스가 실행된다는 의미가 아닙니다. 모든 기존 문서와 원문 아카이브는 유지합니다.
+
+
+### 독립 검수 분산
+
+개발·운영 스킬 계약 유지, 기술문서 관리, 독립 보안검수, 독립 문서검수 직원도 분리했습니다. 모든 추적 파일의 정확한 담당 및 검수자는 파일별 명부에 있습니다. 전체 파일 점검 큐는 독립 보안·문서·회귀 검수로 분배하고 최종감사는 별도로 수행합니다.

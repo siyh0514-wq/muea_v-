@@ -1,6 +1,7 @@
 'use strict';
 // Deterministic HR intake and file ownership. No agent spawn or external side effects.
 const fail=(ok,msg)=>{if(!ok)throw Error(msg);};
+const REVIEWERS=new Set(['regression-testing','release-verification','visual-quality','security-quality','documentation-quality']);
 function validateCatalog(roster,catalog,tracked) {
   fail(catalog&&catalog.version===1&&Array.isArray(catalog.files),'Invalid file catalog');
   const roles=new Set(roster.roles.map(x=>x.id)), map=new Map(),folded=new Set();
@@ -8,7 +9,7 @@ function validateCatalog(roster,catalog,tracked) {
     fail(x&&typeof x.path==='string'&&x.path.length<=300&&!/[\x00-\x1f\\:*?"<>|]/.test(x.path)&&x.path.split('/').every(p=>p&&p!=='.'&&p!=='..'&&p===p.trim()),'Invalid catalog path');
     fail(!folded.has(x.path.toLowerCase()),'Duplicate or case-colliding file: '+x.path);
     fail(roles.has(x.owner)&&roles.has(x.reviewer)&&x.owner!==x.reviewer&&['maintain','preserve'].includes(x.mode)&&typeof x.duty==='string'&&x.duty.trim(),'Invalid owner or review contract: '+x.path);
-    fail(['regression-testing','release-verification','secure-review'].includes(x.reviewer),'Invalid independent reviewer');
+    fail(REVIEWERS.has(x.reviewer)&&!REVIEWERS.has(x.owner),'Invalid independent reviewer or file owner');
     folded.add(x.path.toLowerCase());map.set(x.path,x);
   }
   if(tracked!==undefined) {
@@ -30,6 +31,8 @@ function route(roster,catalog,snapshot) {
     const owners=new Set([...targets,...writes].map(p=>map.get(p).owner));
     const role=t.role==='auto'||t.role===undefined?(owners.size===1?[...owners][0]:null):t.role;
     fail(role,'HR must split tasks across different owners or assign a review role explicitly');
+    fail(!REVIEWERS.has(role)||!writes.length,'Independent reviewers are read-only');
+    if(!REVIEWERS.has(role))for(const p of targets)fail(map.get(p).owner===role,'Target belongs to a different specialist: '+p);
     for(const p of writes) {
       const file=map.get(p);
       fail(file.mode==='maintain'&&file.owner===role,'Write outside assigned ownership or preserved file: '+p);
@@ -47,9 +50,11 @@ function auditQueue(roster,catalog) {
   const groups=new Map();
   for(let i=0;i<tasks.length;i++){const role=catalog.files[i].reviewer;const group=groups.get(role)||[];group.push(tasks[i].id);groups.set(role,group);}
   const qa=[];
-  for(const [role,ids] of groups)for(let i=0;i<ids.length;i+=12){
-    const batch=ids.slice(i,i+12),id='qa-'+(qa.length+1);
-    qa.push({id,title:'Review evidence batch '+id,role:'regression-testing',effort:4,priority:80,status:'pending',depends_on:batch,reviews:batch,reads:[],writes:[],acceptance:'Independent evidence review; coordinate '+role+' where relevant; report failures and scope.'});
+  const byId=new Map(tasks.map(t=>[t.id,t]));
+  for(const [role,ids] of groups)for(let i=0;i<ids.length;i+=6){
+    const batch=ids.slice(i,i+6),id='qa-'+(qa.length+1);
+    const reads=batch.flatMap(key=>byId.get(key).reads);
+    qa.push({id,title:'Review evidence batch '+id,role,effort:4,priority:80,status:'pending',depends_on:batch,reviews:batch,reads,writes:[],acceptance:'Independent evidence review for '+role+'; report failures and scope.'});
   }
   tasks.push(...qa,{id:'final-audit',title:'Independent final file audit',role:'release-verification',effort:8,priority:100,status:'pending',depends_on:qa.map(x=>x.id),reviews:qa.map(x=>x.id),acceptance:'Audit all files and QA evidence; record unresolved issues and exact revision; no release until real verification.'});
   return {max_active_workers:8,tasks};
