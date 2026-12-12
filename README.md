@@ -2,6 +2,21 @@
 
 An early-stage Python toolkit for preparing short-form video from an image and a script, with a focus on Korean-speaking independent creators. This repository is a prototype, not a production-ready publishing platform.
 
+## 빠른 시작 및 기존 사용 가이드
+
+| 가이드 | 경로 |
+|---|---|
+| 설치 | [INSTALLATION.md](INSTALLATION.md) |
+| 즉시 시작 | [START_NOW.md](START_NOW.md) |
+| API 설정 | [API_SETUP_GUIDE.md](docs/API_SETUP_GUIDE.md) |
+| 키워드 추천·선택 | [KEYWORD_SELECTOR.md](docs/KEYWORD_SELECTOR.md) |
+| 웹 UI | [WEB_UI_GUIDE.md](docs/WEB_UI_GUIDE.md) |
+| 설명란 자동 생성 | [DESCRIPTION_GUIDE.md](docs/DESCRIPTION_GUIDE.md) |
+| 자동화 구성 | [AUTOMATION_STRUCTURE.md](AUTOMATION_STRUCTURE.md) |
+| 화면 예시 | [WEB_UI_SCREENSHOTS.md](docs/WEB_UI_SCREENSHOTS.md) |
+
+기존 README 원문 317줄은 [역사적 원문](docs/archive/README-original.md)에 그대로 보존했습니다. 과거의 예상 수익·비용·CTR·조회수·실행 시간은 현재 실측 결과가 아니며, 기존 가이드의 실제 기능 여부는 아래 구현 현황을 기준으로 구분합니다.
+
 ## Current implementation / 구현 상태
 
 | Component | Status |
@@ -65,3 +80,39 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). A repository-wide open-source license ha
 - Implement provider-independent adapters and reproducible offline workflows.
 - Verify real integrations with explicit user approval.
 - Audit third-party rights, adopt a suitable license, and prepare a versioned release.
+
+## 상세 사용 흐름 및 보존된 기능
+
+1. 로컬 Python 환경을 구성하고 필요한 패키지만 설치합니다. API 키는 환경변수 또는 로컬 .env에 보관합니다.
+2. 이미지와 같은 이름의 JSON 대본을 input 폴더에 넣습니다. [대본 양식](input/scripts/script_template.json), [예시](input/scripts/examples.json)를 참고합니다.
+3. 이미지 분석, 키워드 제안, 메타데이터 저장, 썸네일용 이미지 복사, D-ID 호출 코드는 유지됩니다. 실제 API 호출은 비용과 권한이 필요한 실험 기능입니다.
+4. 결과가 미완료인 경우 입력을 보존합니다. 완료 입력은 이전 작업을 덮어쓰지 않는 별도 작업 폴더에 보관합니다. 파일의 존재만으로 재생 가능 여부까지 보장하지 않습니다.
+5. 키워드 터미널 모드: `python main.py --keyword`; 웹 모드: `python main.py --web` (127.0.0.1 로컬 전용). 웹 입력 검증, 분석 토큰, HTML 이스케이프를 적용했습니다. 배포형 서비스 인증은 구현되지 않았습니다.
+6. 다국어·영상 품질 선택: `python auto_video_creator.py --help`; 실제 영상이 생성되지 않으면 성공으로 표시하지 않습니다. 라이브 API와 4K 결과는 미검증입니다.
+7. 제품 판매 여부와 실제 YouTube 업로드는 검증되지 않은 구현 또는 계획입니다. 기존 노코드 워크플로 예시는 [workflows](workflows/)에 보존합니다. 자동 게시하지 않습니다.
+
+## Independent creator tools / 독립 모듈
+
+- [S](https://github.com/siyh0514-wq/S): 제공된 Instagram/YouTube 분석 CSV의 관측값 비교.
+- [muea.v](https://github.com/siyh0514-wq/muea.v): 분석 JSON → 카드 원고 → SVG 및 Figma 개발용 플러그인. 사용자별 강조 수치와 색상을 유지합니다.
+- [youtube-prompt-generator](https://github.com/siyh0514-wq/youtube-prompt-generator): 제작 원고 프롬프트.
+- [youtube-auto](https://github.com/siyh0514-wq/youtube-auto): 로컬 작업 대기열.
+- [k-genre-renderer](https://github.com/siyh0514-wq/k-genre-renderer): Remotion 기반 로컬 렌더러 (실제 렌더 미검증).
+
+각 저장소는 독립 설치 및 실행이 필요한 모듈입니다. 통합 배포 및 자동 연결이 완성되었다는 의미는 아닙니다.
+
+## Agent Skills and regression gate
+
+[AGENTS.md](AGENTS.md) → [.agents/skills](.agents/skills/)의 6개 역할별 스킬. 조사 기록: [구조 벤치마크](docs/SKILL_BENCHMARK_2026-12-12.md).
+
+```bash
+python verify_project.py
+python -m unittest discover -s tests -v
+node --test tests/test_web_rendering.cjs
+```
+
+첫 명령은 저장소의 Python 소스 문법, JSON 파싱, 스킬 이름·참조·평가 경로를 검사하는 오프라인 사전 검사입니다. input/output 사용자 데이터는 대상에서 제외합니다. 두 번째와 세 번째 명령은 동작 회귀 검사입니다. GitHub Actions의 Python 3.11/3.12 검사와 원래 실패 기록을 유지합니다.
+
+### Current blocker / 현재 장애
+
+PR #4의 GitHub Actions는 Runner ID 0, 빈 실행 단계, 다운로드 로그 404로 실패했습니다. 코드가 실행된 증거가 없으며, 근본적인 계정/실행 정책 오류 메시지는 현재 연결에서 읽을 수 없습니다. 저장소 전수 실행, 실계정 API, 원본 브랜치 병합은 미완료입니다. 로컬 검증 결과와 GitHub CI 결과를 혼동하지 않습니다.
