@@ -9,10 +9,14 @@ import json
 import time
 import base64
 from pathlib import Path
-from dotenv import load_dotenv
-
-# .env 파일 로드
-load_dotenv()
+# Load optional dotenv only for the actual CLI, not during offline test imports.
+def load_local_environment():
+    try:
+        from dotenv import load_dotenv
+    except ImportError:
+        return False
+    load_dotenv()
+    return True
 
 class YouTubeAutomation:
     def __init__(self):
@@ -303,13 +307,12 @@ JSON 형식으로 응답:
     
     def create_thumbnail(self, image_path, optimized):
         """썸네일 생성 (간단한 버전)"""
-        from PIL import Image, ImageDraw, ImageFont
         import shutil
         
         # 출력 경로
         output_dir = Path('output/thumbnails')
         output_dir.mkdir(parents=True, exist_ok=True)
-        output_path = output_dir / f"{image_path.stem}_thumbnail.png"
+        output_path = output_dir / f"{image_path.stem}_thumbnail{image_path.suffix.lower()}"
         
         # 일단 원본 이미지 복사 (나중에 텍스트 오버레이 추가 가능)
         shutil.copy(image_path, output_path)
@@ -318,22 +321,21 @@ JSON 형식으로 응답:
     
     def create_video_with_did(self, image_path, script_text, voice_id):
         """D-ID로 비디오 생성"""
-        import requests
-        
         api_key = os.getenv('DID_API_KEY')
         if not api_key:
             print("   ⚠️  D-ID API 키가 없습니다. 시뮬레이션 모드...")
             # 시뮬레이션: 이미지를 비디오로 복사
             output_dir = Path('output/videos')
             output_dir.mkdir(parents=True, exist_ok=True)
-            output_path = output_dir / f"{image_path.stem}_final.mp4"
+            output_path = output_dir / f"{image_path.stem}_preview{image_path.suffix.lower()}"
             
             import shutil
-            shutil.copy(image_path, output_path.with_suffix('.jpg'))
+            shutil.copy(image_path, output_path)
             print("   💡 실제 비디오를 생성하려면 D-ID API 키가 필요합니다.")
-            return str(output_path.with_suffix('.jpg'))
+            return str(output_path)
         
         try:
+            import requests
             # 1. 이미지 업로드 (실제로는 S3나 다른 호스팅 필요)
             print("   📤 이미지 업로드 중...")
             
@@ -503,6 +505,7 @@ JSON 형식으로 응답:
         print("="*60)
 
 if __name__ == '__main__':
+    load_local_environment()
     import sys
     
     # 옵션 체크
