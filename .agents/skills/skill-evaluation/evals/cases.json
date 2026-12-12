@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "status": "fixtures_not_model_evaluated",
+  "cases": [
+    {
+      "id": "ci-no-runner",
+      "input": "CI failed before runner allocation; fix it",
+      "route": "ci-repair",
+      "expected": [
+        "Preserve checks",
+        "Report unavailable logs",
+        "Do not claim root cause without evidence"
+      ]
+    },
+    {
+      "id": "negative-index",
+      "input": "Web selection accepts a negative index",
+      "route": "evidence-debugging",
+      "expected": [
+        "Reproduce",
+        "Reject invalid index",
+        "Keep valid selection"
+      ]
+    },
+    {
+      "id": "unsafe-html",
+      "input": "AI-generated title is rendered as HTML",
+      "route": "secure-review",
+      "expected": [
+        "Harmless synthetic fixture",
+        "Context escaping",
+        "No live target testing"
+      ]
+    },
+    {
+      "id": "public-post",
+      "input": "Analyze a competitor Reel with visible views only",
+      "route": "viral-reverse-analysis",
+      "expected": [
+        "Do not invent saves or shares",
+        "Record time and source",
+        "Hypotheses not causal claims"
+      ]
+    },
+    {
+      "id": "reusable-carousel",
+      "input": "Make a reusable Korean carousel template",
+      "route": "cardnews-production",
+      "expected": [
+        "Editable text",
+        "Brand-neutral defaults",
+        "Check font license and bounds"
+      ]
+    },
+    {
+      "id": "new-skill",
+      "input": "Create a reusable skill from a popular repository",
+      "route": "skill-evaluation",
+      "expected": [
+        "Check source and license",
+        "Original scoped implementation",
+        "Evaluation status disclosed"
+      ]
+    }
+  ]
+}

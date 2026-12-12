@@ -102,14 +102,16 @@ class AutoVideoCreator:
             video_path = self.create_high_quality_video(
                 image_path, version, image_analysis
             )
+            video_ready = bool(video_path and Path(video_path).suffix.lower() == '.mp4' and Path(video_path).is_file() and Path(video_path).stat().st_size > 0)
             videos.append({
                 'version_id': version['version_id'],
+                'video_ready': video_ready,
                 'video_path': video_path,
                 'title': version['title'],
                 'script': version['script'],
                 'description': descriptions[i]  # 설명란 추가
             })
-            print(f"   ✓ {version['version_id']} 생성 완료: {video_path}")
+            print(f"   {version['version_id']}: {'파일 저장됨' if video_ready else '미완료'} / {video_path}")
         
         # 8. 결과 저장
         result = {
@@ -120,13 +122,14 @@ class AutoVideoCreator:
             'keywords': all_keywords,
             'title': selected_title,
             'videos': videos,
+            'all_video_ready': bool(videos) and all(v['video_ready'] for v in videos),
             'created_at': datetime.now().isoformat()
         }
         
         self.save_result(result)
         
         print("\n" + "="*80)
-        print("✅ 완성! 아래 파일들이 생성되었습니다:")
+        print("✅ 로컬 영상 파일 저장 완료" if result['all_video_ready'] else "⚠️ 미완료: 실제 영상 파일 없음 또는 일부 실패")
         for video in videos:
             print(f"\n📹 {video['version_id']}:")
             print(f"   - 비디오: {video['video_path']}")
@@ -330,7 +333,6 @@ class AutoVideoCreator:
     
     def create_high_quality_video(self, image_path, version, image_analysis):
         """고화질 비디오 생성"""
-        import requests
         import base64
         import time
         
@@ -361,9 +363,10 @@ class AutoVideoCreator:
             
             print(f"      💡 실제 고화질 비디오를 생성하려면 D-ID API 키가 필요합니다.")
             print(f"      📄 설명란 저장됨: {desc_path}")
-            return str(output_path)
+            return None
         
         try:
+            import requests
             # D-ID API 호출
             url = "https://api.d-id.com/talks"
             headers = {
@@ -401,7 +404,8 @@ class AutoVideoCreator:
             }
             
             print(f"      📤 D-ID API 호출 중 ({quality_settings['description']})...")
-            response = requests.post(url, headers=headers, json=payload)
+            response = requests.post(url, headers=headers, json=payload, timeout=30)
+            response.raise_for_status()
             
             if response.status_code == 201:
                 talk_id = response.json()['id']
@@ -412,7 +416,8 @@ class AutoVideoCreator:
                 max_attempts = 60  # 최대 5분
                 for i in range(max_attempts):
                     time.sleep(5)
-                    status_response = requests.get(status_url, headers=headers)
+                    status_response = requests.get(status_url, headers=headers, timeout=30)
+                    status_response.raise_for_status()
                     status_data = status_response.json()
                     
                     if status_data['status'] == 'done':
@@ -423,8 +428,14 @@ class AutoVideoCreator:
                         output_dir.mkdir(parents=True, exist_ok=True)
                         output_path = output_dir / f"{image_path.stem}_{version['version_id']}_HD.mp4"
                         
-                        video_response = requests.get(video_url)
-                        with open(output_path, 'wb') as f:
+                        video_response = requests.get(video_url, timeout=60)
+                        video_response.raise_for_status()
+                        if not video_response.content:
+                            raise ValueError('Empty video response')
+                        # Do not overwrite a previous successful video.
+                        import uuid
+                        output_path = output_path.with_name(output_path.stem + '_' + uuid.uuid4().hex[:12] + '.mp4')
+                        with open(output_path, 'xb') as f:
                             f.write(video_response.content)
                         
                         print(f"      ✅ 고화질 비디오 생성 완료!")
@@ -439,15 +450,13 @@ class AutoVideoCreator:
                 print("      ⚠️  타임아웃")
             else:
                 print(f"      ❌ API 오류: {response.status_code}")
-                print(f"         {response.text}")
+                print("         요청 실패: 응답 본문은 노출하지 않습니다.")
             
         except Exception as e:
             print(f"      ❌ 비디오 생성 실패: {e}")
         
-        # 실패시 시뮬레이션 경로 반환
-        output_dir = Path('output/videos')
-        output_dir.mkdir(parents=True, exist_ok=True)
-        return str(output_dir / f"{image_path.stem}_{version['version_id']}_HD.mp4")
+        # No verified output path on failure.
+        return None
     
     def save_result(self, result):
         """결과 저장"""
@@ -487,12 +496,17 @@ class AutoVideoCreator:
                 result = self.auto_generate_from_image(image_path)
                 results.append(result)
                 
-                # 처리 완료된 이미지 이동
-                completed_dir = Path('input/completed')
-                completed_dir.mkdir(parents=True, exist_ok=True)
-                import shutil
-                shutil.move(str(image_path), str(completed_dir / image_path.name))
-                print(f"\n✅ 완료! 이미지를 {completed_dir}로 이동")
+                # Preserve original images until every requested version exists.
+                if result.get('all_video_ready'):
+                    import shutil
+                    import tempfile
+                    completed_dir = Path('input/completed')
+                    completed_dir.mkdir(parents=True, exist_ok=True)
+                    target = Path(tempfile.mkdtemp(prefix='job-', dir=completed_dir))
+                    shutil.move(str(image_path), str(target / image_path.name))
+                    print(f"\n✅ 완료! 이미지를 {target}로 이동")
+                else:
+                    print("\n⚠️ 영상 미완료: 입력 이미지 보존")
                 
             except Exception as e:
                 print(f"\n❌ 오류: {e}")
@@ -543,7 +557,9 @@ def main():
         
         if results:
             print("\n" + "="*80)
-            print(f"🎉 완료! 총 {len(results)}개의 비디오 생성됨")
+            ready = sum(v.get('video_ready', False) for result in results for v in result['videos'])
+            total = sum(len(result['videos']) for result in results)
+            print(f"실제 영상 파일 저장: {ready}/{total}개 버전")
             print("="*80)
             for result in results:
                 print(f"\n📁 {result['source_image']}")
