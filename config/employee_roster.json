@@ -5,7 +5,8 @@
   "policy": {
     "max_extra_staff": 3,
     "max_extra_per_role": 1,
-    "max_attempts": 3
+    "max_attempts": 3,
+    "max_active_workers": 8
   },
   "roles": [
     {
@@ -39,7 +40,7 @@
     {
       "id": "viral-reverse-analysis",
       "department": "데이터분석팀",
-      "duty": "관측 데이터 비교·성과 역분석",
+      "duty": "검증된 조사·지표를 전략과 실험 가설로 종합",
       "output": "비교표·검증 가능한 가설",
       "capacity": 8
     },
@@ -53,7 +54,7 @@
     {
       "id": "cardnews-production",
       "department": "디자인팀",
-      "duty": "Figma·SVG 카드뉴스 제작 및 시각 검사",
+      "duty": "승인 원고 기반 Figma·SVG 카드뉴스 제작",
       "output": "편집 가능한 결과물·레이아웃 확인",
       "capacity": 8
     },
@@ -67,8 +68,29 @@
     {
       "id": "release-verification",
       "department": "독립 품질관리팀",
-      "duty": "결과물 검수·회귀검증·출시 여부 판정",
+      "duty": "독립 최종 감사 및 출시 여부 판정",
       "output": "실행 증거·미해결 결함·승인 요청",
+      "capacity": 8
+    },
+    {
+      "id": "performance-metrics",
+      "department": "데이터분석팀",
+      "duty": "관측 데이터 정규화·분모 검증·지표 계산",
+      "output": "계산식·비교 가능성·누락값",
+      "capacity": 8
+    },
+    {
+      "id": "regression-testing",
+      "department": "품질검수팀",
+      "duty": "독립 회귀 테스트 실행",
+      "output": "실제 테스트 로그·종료 상태·검증 범위",
+      "capacity": 8
+    },
+    {
+      "id": "visual-quality",
+      "department": "품질검수팀",
+      "duty": "실제 카드뉴스 시각 검수",
+      "output": "카드별 통과·실패·수정 요청",
       "capacity": 8
     }
   ]

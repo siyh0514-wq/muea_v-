@@ -3,6 +3,18 @@
 const ID = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/;
 const integer = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
 function insist(ok, message) { if (!ok) throw new Error(message); }
+const REVIEWERS=new Set(['regression-testing','visual-quality','release-verification']);
+function pathList(value) {
+  insist(Array.isArray(value) && value.length<=100,'Invalid file scope');
+  for(const p of value) {
+    insist(typeof p==='string' && p.length<=300 && !/[\x00-\x1f\\:*?"<>|]/.test(p) && p.split('/').every(x=>x && x!=='.' && x!=='..' && x===x.trim()),'Use canonical relative paths');
+  }
+  return [...new Set(value)];
+}
+function overlap(a,b) {
+  return a.some(x=>b.some(y=>{x=x.toLowerCase();y=y.toLowerCase();return x===y||x.startsWith(y+'/')||y.startsWith(x+'/');}));
+}
+function conflict(a,b) {return overlap(a.writes,[...b.writes,...b.reads])||overlap(b.writes,a.reads);}
 function plan(roster, snapshot) {
   insist(roster && Array.isArray(roster.roles) && roster.roles.length > 0 && roster.roles.length <= 50, 'Invalid roster');
   const policy = roster.policy || {};
@@ -13,9 +25,11 @@ function plan(roster, snapshot) {
     roles.set(r.id,r);
   }
   insist(snapshot && Array.isArray(snapshot.tasks) && snapshot.tasks.length <= 500, 'Tasks must be an array of at most 500');
+  const maxActive=snapshot.max_active_workers??policy.max_active_workers??8;
+  insist(integer(maxActive,1,20),'Invalid active worker limit');
   const tasks = new Map(), staff = new Map(), extra = new Map();
   for (const r of roles.values()) staff.set(r.id+'-1',{id:r.id+'-1',role:r.id,capacity:r.capacity,load:0,temporary:false,task_ids:[]});
-  const states = ['pending','running','done','blocked'];
+  const states = ['pending','running','done','blocked','failed'];
   for (const t of snapshot.tasks) {
     insist(t && typeof t.id === 'string' && ID.test(t.id) && !tasks.has(t.id), 'Invalid or duplicate task ID');
     insist(typeof t.role === 'string' && roles.has(t.role), 'Unknown role: '+t.role);
@@ -23,12 +37,20 @@ function plan(roster, snapshot) {
     insist(states.includes(t.status) && Array.isArray(t.depends_on) && t.depends_on.every(d=>typeof d==='string' && ID.test(d)) && new Set(t.depends_on).size===t.depends_on.length, 'Invalid status or dependencies: '+t.id);
     insist(typeof t.title==='string' && t.title.trim() && t.title.length<=250, 'Invalid task title');
     if (t.status==='done') insist(typeof t.evidence==='string' && t.evidence.trim() && t.evidence.length<=2000, 'Done task needs supplied evidence: '+t.id);
-    if (t.role==='release-verification') insist(t.depends_on.length>0, 'Independent QA requires upstream work: '+t.id);
-    tasks.set(t.id,{...t,attempts:t.attempts??0});
+    if (REVIEWERS.has(t.role)) insist(t.depends_on.length>0, 'Independent QA requires upstream work: '+t.id);
+    if(t.status==='failed') insist((t.attempts??0)>0 && typeof t.evidence==='string' && t.evidence.trim(),'Failed task needs attempt and evidence: '+t.id);
+    const reads=pathList(t.reads??[]),writes=pathList(t.writes??[]),reviews=t.reviews??[];
+    insist(Array.isArray(reviews)&&reviews.every(d=>typeof d==='string'&&t.depends_on.includes(d))&&new Set(reviews).size===reviews.length,'Reviews must be direct dependencies');
+    insist(!reviews.length||REVIEWERS.has(t.role),'Only independent QA can review');
+    insist(!REVIEWERS.has(t.role)||!writes.length,'QA cannot modify production files');
+    const acceptance=t.acceptance??roles.get(t.role).output;
+    insist(typeof acceptance==='string'&&acceptance.trim()&&acceptance.length<=2000,'Missing acceptance criteria');
+    tasks.set(t.id,{...t,reads,writes,reviews,acceptance,attempts:t.attempts??0});
   }
   for (const t of tasks.values()) {
     for (const d of t.depends_on) insist(tasks.has(d) && d!==t.id, 'Unknown or self dependency: '+t.id);
-    if (t.role==='release-verification') insist(t.depends_on.some(d=>tasks.get(d).role!=='release-verification'), 'QA cannot review only QA: '+t.id);
+    if (REVIEWERS.has(t.role)) insist(t.depends_on.some(d=>tasks.get(d).role!==t.role), 'QA cannot review only itself: '+t.id);
+    t.reads=[...new Set([...t.reads,...t.reviews.flatMap(d=>tasks.get(d).writes)])];
     if (t.status==='done' || t.status==='running') insist(t.depends_on.every(d=>tasks.get(d).status==='done'), 'Active or done task has unfinished dependency: '+t.id);
   }
   const visiting=new Set(),visited=new Set();
@@ -52,6 +74,8 @@ function plan(roster, snapshot) {
     insist(s.load+t.effort<=s.capacity,'Existing load exceeds capacity: '+s.id);
     s.load+=t.effort;s.task_ids.push(t.id);
   }
+  const activeTasks=[], runningWorkers=new Set();
+  const activeCount=()=>[...staff.values()].filter(s=>s.load>0).length;
   // Existing work consumes capacity; do not move it or assign it twice.
   for (const t of tasks.values()) if(t.status==='running') {
     insist(typeof t.worker==='string','Running task needs a worker');
@@ -63,28 +87,40 @@ function plan(roster, snapshot) {
       insist(t.worker===prefix+index,'Noncanonical worker ID');
       s=addTemp(t.role,index);
     }
-    insist(s.role===t.role,'Running worker role mismatch');reserve(s,t);
+    insist(s.role===t.role,'Running worker role mismatch');
+    insist(!runningWorkers.has(s.id),'One running task per worker');
+    insist(!activeTasks.some(a=>conflict(a,t)),'Conflicting running file scopes');
+    runningWorkers.add(s.id);activeTasks.push(t);reserve(s,t);
   }
+  insist(activeCount()<=maxActive,'Running workers exceed active limit');
   const assigned=[],waiting=[],hires=[];
-  const pending=[...tasks.values()].filter(t=>t.status==='pending').sort((a,b)=>b.priority-a.priority || a.id.localeCompare(b.id,'en'));
-  for(const t of pending) {
+  const pending=[...tasks.values()].filter(t=>t.status==='pending'||t.status==='failed');
+  const roleLoad=role=>[...staff.values()].filter(s=>s.role===role).reduce((n,s)=>n+s.load,0);
+  while(pending.length) {
+    pending.sort((a,b)=>b.priority-a.priority || roleLoad(a.role)-roleLoad(b.role) || a.id.localeCompare(b.id,'en'));
+    const t=pending.shift();
     const blockers=t.depends_on.filter(d=>tasks.get(d).status!=='done');
     if(blockers.length){waiting.push({task_id:t.id,reason:'dependency_pending',blockers});continue;}
     if(t.attempts>=policy.max_attempts){waiting.push({task_id:t.id,reason:'escalate_no_progress'});continue;}
     if(t.effort>roles.get(t.role).capacity){waiting.push({task_id:t.id,reason:'split_required'});continue;}
-    let candidates=[...staff.values()].filter(s=>s.role===t.role && s.load+t.effort<=s.capacity).sort((a,b)=>a.load/a.capacity-b.load/b.capacity || a.id.localeCompare(b.id,'en'));
+    if(activeTasks.some(a=>conflict(a,t))){waiting.push({task_id:t.id,reason:'file_scope_conflict'});continue;}
+    let candidates=[...staff.values()].filter(s=>s.role===t.role && s.load+t.effort<=s.capacity && (s.load>0||activeCount()<maxActive)).sort((a,b)=>a.load/a.capacity-b.load/b.capacity || a.id.localeCompare(b.id,'en'));
     let worker=candidates[0];
-    if(!worker && totalExtra<policy.max_extra_staff && (extra.get(t.role)||0)<policy.max_extra_per_role){
+    if(!worker && activeCount()<maxActive && totalExtra<policy.max_extra_staff && (extra.get(t.role)||0)<policy.max_extra_per_role){
       let index=2;while(staff.has(t.role+'-'+index))index++;
       worker=addTemp(t.role,index);
       hires.push({worker_id:worker.id,role:t.role,reason:'qualified_staff_capacity_exhausted',type:'temporary_planning_slot'});
     }
-    if(!worker){waiting.push({task_id:t.id,reason:'capacity_limit'});continue;}
-    reserve(worker,t);assigned.push({task_id:t.id,worker_id:worker.id,role:t.role,effort:t.effort,title:t.title,expected_output:roles.get(t.role).output,skill_path:'.agents/skills/'+t.role+'/SKILL.md'});
+    if(!worker){waiting.push({task_id:t.id,reason:activeCount()>=maxActive && [...staff.values()].some(s=>s.role===t.role&&s.load===0)?'active_worker_limit':'capacity_limit'});continue;}
+    reserve(worker,t);activeTasks.push(t);
+    assigned.push({task_id:t.id,worker_id:worker.id,role:t.role,effort:t.effort,title:t.title,expected_output:roles.get(t.role).output,acceptance:t.acceptance,attempt:t.attempts+1,sequence:worker.task_ids.length,reads:t.reads,writes:t.writes,skill_path:'.agents/skills/'+t.role+'/SKILL.md'});
   }
   for(const t of tasks.values()) if(t.status==='blocked') waiting.push({task_id:t.id,reason:'externally_blocked'});
   const employees=[...staff.values()].map(s=>({...s,utilization:s.load/s.capacity}));
-  return {status:'plan_only',assignments:assigned,waiting,temporary_hires:hires,employees,
+  const audited=new Set([...tasks.values()].filter(t=>t.role==='release-verification'&&t.status==='done').flatMap(t=>t.reviews));
+  const missing_release_reviews=[...tasks.values()].filter(t=>t.writes.length&&!audited.has(t.id)).map(t=>t.id);
+  const ledger_ready=tasks.size>0&&[...tasks.values()].every(t=>t.status==='done')&&!missing_release_reviews.length;
+  return {status:'plan_only',assignments:assigned,waiting,temporary_hires:hires,employees,missing_release_reviews,ledger_ready,external_verification_required:true,
     summary:{tasks:tasks.size,assigned:assigned.length,running:[...tasks.values()].filter(t=>t.status==='running').length,reported_done:[...tasks.values()].filter(t=>t.status==='done').length,waiting:waiting.length,extra_staff:totalExtra},
     limitations:'Assignments and temporary slots are plans, not agent execution. Done evidence is supplied by caller, not verified here. No cost, provider or publishing permission is granted.'};
 }

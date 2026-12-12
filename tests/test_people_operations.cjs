@@ -20,6 +20,15 @@ const cases=[
 ['blocked not assigned',()=>{const r=run([task('a','ci-repair',8,100,{status:'blocked'})]);check(!r.assignments.length&&!r.temporary_hires.length&&r.waiting[0].reason==='externally_blocked','blocked');}],
 ['deterministic and no mutation',()=>{const t=[task('b'),task('a')],before=JSON.stringify(t);check(JSON.stringify(run(t))===JSON.stringify(run(t))&&JSON.stringify(t)===before,'deterministic immutable');}]
 ];
+cases.push(
+['file conflict blocks overlapping work',()=>{const r=run([task('a','evidence-debugging',4,99,{writes:['Src']}),task('b','secure-review',4,50,{reads:['src/a.py']})]);check(r.assignments.length===1&&r.waiting[0].reason==='file_scope_conflict'&&!r.temporary_hires.length,'scope lock');}],
+['same priority balances roles under active limit',()=>{const r=plan(roster,{max_active_workers:2,tasks:[task('a','evidence-debugging',8),task('b','evidence-debugging',8),task('c','secure-review',8)]});check(new Set(r.assignments.map(a=>a.role)).size===2&&!r.temporary_hires.length,'balance');}],
+['review locks reviewed paths and preserves case',()=>{const r=run([task('a','evidence-debugging',4,50,{status:'done',evidence:'log',writes:['Src/A.py']}),task('review','release-verification',4,99,{depends_on:['a'],reviews:['a']}),task('b','secure-review',4,50,{writes:['src/a.py']})]);check(r.assignments.length===1&&r.assignments[0].reads[0]==='Src/A.py','review lock');}],
+['release gate requires explicit independent review',()=>{const a=task('a','evidence-debugging',4,50,{status:'done',evidence:'log',writes:['a.py']});check(!run([a]).ledger_ready,'missing QA');const qa=task('qa','release-verification',4,50,{status:'done',evidence:'review',depends_on:['a'],reviews:['a']});check(run([a,qa]).ledger_ready&&run([a,qa]).external_verification_required,'ledger only');}],
+['reject invalid scopes and reviewer writes',()=>{rejects(()=>run([task('a','evidence-debugging',4,50,{writes:['../secret']})]));rejects(()=>run([task('a'),task('qa','release-verification',4,50,{depends_on:['a'],writes:['a.py']})]));}],
+['failed tasks require evidence and retry bounded',()=>{rejects(()=>run([task('a','evidence-debugging',4,50,{status:'failed',attempts:1})]));const r=run([task('a','evidence-debugging',4,50,{status:'failed',attempts:1,evidence:'failure'})]);check(r.assignments[0].attempt===2,'retry');check(!run([task('a','evidence-debugging',4,50,{status:'failed',attempts:3,evidence:'failure'})]).assignments.length,'cap');}],
+['running scope conflict and duplicate worker rejected',()=>{rejects(()=>run([task('a','evidence-debugging',4,50,{status:'running',worker:'evidence-debugging-1'}),task('b','evidence-debugging',4,50,{status:'running',worker:'evidence-debugging-1'})]));rejects(()=>run([task('a','evidence-debugging',4,50,{status:'running',worker:'evidence-debugging-1',writes:['a.py']}),task('b','secure-review',4,50,{status:'running',worker:'secure-review-1',reads:['a.py']})]));}]
+);
 function selfTest(){return cases.map(([name,fn])=>{fn();return name;});}
 module.exports={selfTest};
 if(require.main===module){const passed=selfTest();console.log(passed.length+' staffing tests passed');}
