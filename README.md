@@ -22,11 +22,10 @@ A nonempty `.mp4` path is only a basic file check, not proof of playable media. 
 ```bash
 python -m venv .venv
 # Activate the environment for your operating system.
-python -m pip install python-dotenv
 python -m unittest discover -s tests -v
 ```
 
-The tests cover unverified product results, simulated upload behavior, and source-file preservation when a video is not generated. External APIs are mocked where applicable. CI configuration is provided in `.github/workflows/tests.yml`; see the Actions tab for actual run status.
+The standard-library-only tests cover unverified product results, simulated upload behavior, preview/thumbnail extension preservation and source-file preservation when a video is not generated. External APIs are mocked where applicable. CI configuration is provided in `.github/workflows/tests.yml`; see the Actions tab for actual run status.
 
 ## Experimental live workflow
 
