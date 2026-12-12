@@ -17,11 +17,14 @@ function overlap(a,b) {
 function conflict(a,b) {return overlap(a.writes,[...b.writes,...b.reads])||overlap(b.writes,a.reads);}
 function plan(roster, snapshot) {
   insist(roster && Array.isArray(roster.roles) && roster.roles.length > 0 && roster.roles.length <= 50, 'Invalid roster');
+  insist(roster.manager==='people-operations','HR coordinator must be separate');
   const policy = roster.policy || {};
   insist(integer(policy.max_extra_staff,0,20) && integer(policy.max_extra_per_role,0,5) && integer(policy.max_attempts,1,10), 'Invalid staffing policy');
   const roles = new Map();
   for (const r of roster.roles) {
     insist(r && typeof r.id === 'string' && ID.test(r.id) && !roles.has(r.id) && integer(r.capacity,1,100), 'Invalid or duplicate role');
+    insist(r.id!==roster.manager,'HR cannot enter the specialist queue');
+    insist(['department','duty','output'].every(k=>typeof r[k]==='string' && r[k].trim() && r[k].length<=500),'Missing employee responsibility: '+r.id);
     roles.set(r.id,r);
   }
   insist(snapshot && Array.isArray(snapshot.tasks) && snapshot.tasks.length <= 500, 'Tasks must be an array of at most 500');
@@ -125,7 +128,8 @@ function plan(roster, snapshot) {
   for(const t of finalReviews)cover(t.id);
   const missing_final_coverage=[...tasks.keys()].filter(id=>!covered.has(id));
   const ledger_ready=finalReviews.length>0&&[...tasks.values()].every(t=>t.status==='done')&&!missing_release_reviews.length&&!missing_final_coverage.length;
-  return {status:'plan_only',assignments:assigned,waiting,temporary_hires:hires,employees,missing_release_reviews,missing_final_coverage,ledger_ready,external_verification_required:true,
+  const workload=[...roles.values()].map(r=>{const group=employees.filter(s=>s.role===r.id);const demand=waiting.filter(w=>['capacity_limit','active_worker_limit'].includes(w.reason)&&tasks.get(w.task_id).role===r.id);const capacity=group.reduce((n,s)=>n+s.capacity,0),load=group.reduce((n,s)=>n+s.load,0);return {role:r.id,capacity,load,utilization:load/capacity,capacity_waiting:demand.length,unassigned_effort:demand.reduce((n,w)=>n+tasks.get(w.task_id).effort,0)};});
+  return {status:'plan_only',manager:roster.manager,assignments:assigned,waiting,temporary_hires:hires,employees,workload,missing_release_reviews,missing_final_coverage,ledger_ready,external_verification_required:true,
     summary:{tasks:tasks.size,assigned:assigned.length,running:[...tasks.values()].filter(t=>t.status==='running').length,reported_done:[...tasks.values()].filter(t=>t.status==='done').length,waiting:waiting.length,extra_staff:totalExtra},
     limitations:'Assignments and temporary slots are plans, not agent execution. Done evidence is supplied by caller, not verified here. No cost, provider or publishing permission is granted.'};
 }

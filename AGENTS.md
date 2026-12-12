@@ -9,7 +9,7 @@ For multi-step requests, staffing and workload allocation, start with [HR / peop
 - CI errors, failed GitHub Actions: [.agents/skills/ci-repair/SKILL.md](.agents/skills/ci-repair/SKILL.md).
 - Code errors, reliability and reproducibility: [.agents/skills/evidence-debugging/SKILL.md](.agents/skills/evidence-debugging/SKILL.md).
 - Defensive code/security review: [.agents/skills/secure-review/SKILL.md](.agents/skills/secure-review/SKILL.md).
-- Instagram / YouTube performance research: [.agents/skills/viral-reverse-analysis/SKILL.md](.agents/skills/viral-reverse-analysis/SKILL.md).
+- Instagram / YouTube evidence synthesis: [.agents/skills/viral-reverse-analysis/SKILL.md](.agents/skills/viral-reverse-analysis/SKILL.md).
 - Brand-neutral editorial carousel production: [.agents/skills/cardnews-production/SKILL.md](.agents/skills/cardnews-production/SKILL.md).
 - New or modified skills: [.agents/skills/skill-evaluation/SKILL.md](.agents/skills/skill-evaluation/SKILL.md).
 
