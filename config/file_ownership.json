@@ -927,6 +927,13 @@
       "duty": "Validate keyword schema, selection and unverified metric labels"
     },
     {
+      "path": "LICENSE",
+      "owner": "documentation-maintenance",
+      "reviewer": "documentation-quality",
+      "mode": "maintain",
+      "duty": "Preserve copyright and license notices; verify third-party licensing separately; no license changes without owner approval."
+    },
+    {
       "path": "main.py",
       "owner": "pipeline-engineering",
       "reviewer": "regression-testing",
