@@ -8,6 +8,7 @@ import os
 import json
 from pathlib import Path
 from datetime import datetime
+import tempfile
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -510,11 +511,13 @@ JSON形式で以下を出力してください：
         output_dir.mkdir(parents=True, exist_ok=True)
         
         saved_files = []
-        for version in versions:
-            filename = f"{version['language']}_{version['version_id']}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-            filepath = output_dir / filename
-            
-            with open(filepath, 'w', encoding='utf-8') as f:
+        if not versions:
+            return saved_files
+        job_dir = Path(tempfile.mkdtemp(prefix='job-', dir=output_dir))
+        for index, version in enumerate(versions, 1):
+            filepath = job_dir / f"version_{index:03d}.json"
+
+            with open(filepath, 'x', encoding='utf-8') as f:
                 json.dump(version, f, ensure_ascii=False, indent=2)
             
             saved_files.append(str(filepath))
