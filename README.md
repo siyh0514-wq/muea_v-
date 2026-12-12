@@ -103,23 +103,80 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). A repository-wide open-source license ha
 
 ## Agent Skills and regression gate
 
-[AGENTS.md](AGENTS.md) → [.agents/skills](.agents/skills/)의 6개 역할별 스킬. 조사 기록: [구조 벤치마크](docs/SKILL_BENCHMARK_2026-12-12.md).
+[AGENTS.md](AGENTS.md) → [.agents/skills](.agents/skills/)의 13개 역할별 스킬(인사팀 1개, 전문 직원 12개). 조사 기록: [구조 벤치마크](docs/SKILL_BENCHMARK_2026-12-12.md).
 
 ```bash
 python verify_project.py
 python -m unittest discover -s tests -v
 node --test tests/test_web_rendering.cjs
+node tests/test_people_operations.cjs
 ```
 
-첫 명령은 저장소의 Python 소스 문법, JSON 파싱, 스킬 이름·참조·평가 경로를 검사하는 오프라인 사전 검사입니다. input/output 사용자 데이터는 대상에서 제외합니다. 두 번째와 세 번째 명령은 동작 회귀 검사입니다. GitHub Actions의 Python 3.11/3.12 검사와 원래 실패 기록을 유지합니다.
+첫 명령은 저장소의 Python 소스 문법, JSON 파싱, 스킬 이름·참조·평가 경로를 검사하는 오프라인 사전 검사입니다. input/output 사용자 데이터는 대상에서 제외합니다. 나머지 명령은 Python, 웹 렌더링, 직원 배정의 동작 회귀 검사입니다. GitHub Actions의 Python 3.11/3.12 검사와 원래 실패 기록을 유지합니다.
 
 ### Current blocker / 현재 장애
 
 PR #4의 GitHub Actions는 Runner ID 0, 빈 실행 단계, 다운로드 로그 404로 실패했습니다. 코드가 실행된 증거가 없으며, 근본적인 계정/실행 정책 오류 메시지는 현재 연결에서 읽을 수 없습니다. 저장소 전수 실행, 실계정 API, 원본 브랜치 병합은 미완료입니다. 로컬 검증 결과와 GitHub CI 결과를 혼동하지 않습니다.
 
-## 인사팀 및 직원 배정
+## AI 직원 조직 및 인사팀 / People Operations
 
-[운영 매뉴얼](docs/PEOPLE_OPERATIONS.md) · [직원 명부](config/employee_roster.json). 기존 6개 전문 스킬을 유지하고, 시장조사·카피·독립 QA를 분리했습니다. HR은 업무량과 의존성을 검사해 임시 인력 슬롯을 배정합니다. `node people_operations.cjs workflows/employee_tasks.example.json`으로 예시를 실행하며, `node tests/test_people_operations.cjs`로 배정 로직을 검증합니다. 실제 AI 직원 실행이나 유료 고용을 자동으로 시작하지 않습니다.
+사용자(대표)의 요청을 인사팀이 분해하고, 전문 직원에게 전담 업무를 배정합니다. 제작과 검수는 분리합니다. 직원은 스킬 역할이며 실제 고용 인원이나 실행 중인 AI 프로세스를 의미하지 않습니다.
 
-### 인사팀 추가 검증
-인사팀 1개 + 전문 직원 역할 12개로 세분화했습니다. 지표 계산, 회귀 테스트, 시각 검수는 각각 별도 직원입니다. 기존 Node 배정 엔진에 파일 충돌 차단, 동시 활성 직원 한도, 실패 재시도 증거, 독립 검수 장부 게이트를 추가했습니다. [운영 매뉴얼](docs/PEOPLE_OPERATIONS.md) 참조. 실제 서브에이전트 실행·자동 고용은 별도 호스트 기능이 필요합니다.
+### 직원 명부 (13개 역할)
+
+| 직원 스킬 | 부서 | 담당 업무 | 산출물 |
+|---|---|---|---|
+| [people-operations](.agents/skills/people-operations/SKILL.md) | 인사팀 | 업무 분해·배분·과부하·추가 슬롯 관리 | 배정표·대기 사유·검수 의존성 |
+| [ci-repair](.agents/skills/ci-repair/SKILL.md) | 인프라 운영팀 | GitHub Actions 실행 장애 진단 | 실패 로그·실행 서버·정책 증거 |
+| [evidence-debugging](.agents/skills/evidence-debugging/SKILL.md) | 개발팀 | 코드 결함 재현 및 최소 수정 | 재현 사례·패치·회귀 테스트 |
+| [secure-review](.agents/skills/secure-review/SKILL.md) | 정보보안팀 | 권한·입력·파일·의존성 보안 검토 | 취약점 근거·보안 수정 요구 |
+| [trend-research](.agents/skills/trend-research/SKILL.md) | 시장조사팀 | 최신 공개 자료·콘텐츠·스킬 조사 | 날짜·출처·관측값 원본 |
+| [viral-reverse-analysis](.agents/skills/viral-reverse-analysis/SKILL.md) | 데이터분석팀 | 검증된 조사·지표를 전략과 실험 가설로 종합 | 비교표·검증 가능한 가설 |
+| [creative-copy](.agents/skills/creative-copy/SKILL.md) | 콘텐츠기획팀 | 근거에 맞는 후킹·카피·대본 설계 | 검토 가능한 원고·스토리 JSON |
+| [cardnews-production](.agents/skills/cardnews-production/SKILL.md) | 디자인팀 | 승인 원고 기반 Figma·SVG 카드뉴스 제작 | 편집 가능한 결과물·레이아웃 확인 |
+| [skill-evaluation](.agents/skills/skill-evaluation/SKILL.md) | 인재교육팀 | 스킬 구조·평가 사례·교육 및 개선 | 스킬 변경·평가 기록 |
+| [release-verification](.agents/skills/release-verification/SKILL.md) | 독립 품질관리팀 | 독립 최종 감사 및 출시 여부 판정 | 실행 증거·미해결 결함·승인 요청 |
+| [performance-metrics](.agents/skills/performance-metrics/SKILL.md) | 데이터분석팀 | 관측 데이터 정규화·분모 검증·지표 계산 | 계산식·비교 가능성·누락값 |
+| [regression-testing](.agents/skills/regression-testing/SKILL.md) | 품질검수팀 | 독립 회귀 테스트 실행 | 실제 테스트 로그·종료 상태·검증 범위 |
+| [visual-quality](.agents/skills/visual-quality/SKILL.md) | 품질검수팀 | 실제 카드뉴스 시각 검수 | 카드별 통과·실패·수정 요청 |
+
+### 업무 분배 및 과부하 대응
+
+- 직원당 계획 업무량: 8점. 시간이나 비용의 실측 단위가 아닙니다.
+- 직무당 추가 슬롯 최대 1개, 전체 추가 슬롯 최대 3개.
+- 기본 동시 활성 직원 한도 8개. 우선순위와 역할별 현재 부하를 고려합니다.
+- 선행 업무, 파일 읽기·쓰기 충돌, 직원별 작업 순서, 용량 제한을 확인합니다.
+- 실패 시 근거를 기록하고 담당 직원에게 재배정합니다. 동일 문제는 최대 3회 시도 후 별도 장애로 분류합니다.
+- 독립 회귀 테스트와 시각 검수를 거쳐 최종 감사가 모든 업무를 포함해야 장부 완료 조건이 충족됩니다. 장부 완료는 실제 실행·CI 성공 증명이 아닙니다.
+
+### 실행 방법 (Node.js 22, 외부 API 불필요)
+
+```bash
+node people_operations.cjs workflows/employee_tasks.example.json
+node tests/test_people_operations.cjs
+```
+
+첫 번째 명령은 예시 배정 계획을 출력하고, 두 번째 명령은 배정 엔진의 회귀 테스트를 실행합니다. 실제 업무에서는 별도 작업 JSON에 담당 역할, 목적, 우선순위, 업무량, 선행 조건, 파일 범위, 합격 기준, 실제 증거를 기록합니다. 새 결과 파일을 선택적으로 저장할 수 있으며 기존 파일은 덮어쓰지 않습니다.
+
+### 업무 흐름
+
+요청 → 인사팀 → 자료 조사·개발·보안 → 지표 계산 → 바이럴 전략 → 카피 → 디자인 → 독립 회귀 및 시각 검수 → 최종 감사 → 사용자 승인.
+
+실패한 작업은 담당 직원에게 돌아갑니다. 실제 병렬 실행과 자동 재시도는 지원하는 에이전트 호스트가 필요합니다. 이 저장소의 인사관리 실행 코드는 배정 계획을 생성하며, 독립 에이전트 실행·유료 고용·외부 게시를 직접 시작하지 않습니다.
+
+### 인사관리 파일
+
+- [직원 명부](config/employee_roster.json)
+- [배정 엔진](people_operations.cjs)
+- [업무 예시](workflows/employee_tasks.example.json)
+- [회귀 테스트](tests/test_people_operations.cjs)
+- [운영 매뉴얼 및 조사 근거](docs/PEOPLE_OPERATIONS.md)
+- [인기 스킬 구조 벤치마크](docs/SKILL_BENCHMARK_2026-12-12.md)
+
+### 검증 기록 (2026-12-12)
+
+- 검증 대상 코드 기준 커밋: `23634ced07e9631161c06e44748152f9db7cf22c`.
+- 해당 커밋에서 인사관리 소스와 테스트를 직접 읽어 V8 JavaScript 실행 환경에서 24개 배정 테스트를 통과했습니다. Node CLI 전체, GitHub Actions 및 전체 서비스 실행 검증을 대체하지 않습니다.
+- 예시 계획: 12개 업무 중 4개 배정, 8개 대기, 추가 가상 슬롯 1개. 이는 실제 업무 수행 결과가 아닙니다.
+- GitHub Actions 오류는 별도 미해결 장애로 유지합니다. 검사 삭제, 강제 통과, 원본 브랜치 강제 병합을 하지 않습니다.
+- 기존 README 원문은 [보존 문서](docs/archive/README-original.md)에서 확인할 수 있습니다.
