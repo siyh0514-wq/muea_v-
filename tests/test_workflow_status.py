@@ -22,6 +22,18 @@ class WorkflowStatusTests(unittest.TestCase):
     def test_unimplemented_upload_does_not_return_fake_url(self):
         self.assertIsNone(self.app.upload_to_youtube("video.mp4", "thumb.png", {}))
 
+    def test_missing_keys_noninteractive_does_not_prompt(self):
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "", "DID_API_KEY": ""}):
+            with patch("sys.stdin.isatty", return_value=False):
+                with patch("builtins.input", side_effect=AssertionError("Must not prompt")):
+                    self.app.check_api_keys()
+
+    def test_missing_keys_closed_interactive_input(self):
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "", "DID_API_KEY": ""}):
+            with patch("sys.stdin.isatty", return_value=True):
+                with patch("builtins.input", side_effect=EOFError):
+                    self.app.check_api_keys()
+
     def test_offline_preview_and_thumbnail_preserve_extension(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

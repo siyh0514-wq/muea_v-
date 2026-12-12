@@ -5,6 +5,7 @@ YouTube 숏폼 자동화 메인 스크립트
 """
 
 import os
+import sys
 import json
 import time
 import base64
@@ -50,18 +51,22 @@ class YouTubeAutomation:
             print("\n💡 시뮬레이션 모드로 실행됩니다:")
             print("   ✓ 이미지 분석 (기본값)")
             print("   ✓ 키워드 최적화 (기본값)")
-            print("   ✓ 썸네일 생성")
+            print("   ✓ 썸네일용 원본 복사")
             print("   ✗ 비디오 생성 (실제 생성 안됨)")
             print("\n📝 실제 사용하려면:")
             print("   1. .env 파일 생성")
             print("   2. GEMINI_API_KEY=your-key 입력")
             print("   3. DID_API_KEY=your-key 입력")
-            print("\n⏸️  계속하려면 Enter, 종료하려면 Ctrl+C")
-            try:
-                input()
-            except KeyboardInterrupt:
-                print("\n\n종료합니다.")
-                exit(0)
+            # CI, cron and redirected stdin must not block or raise EOFError.
+            if sys.stdin is not None and sys.stdin.isatty():
+                print("\n⏸️  계속하려면 Enter, 종료하려면 Ctrl+C")
+                try:
+                    input()
+                except EOFError:
+                    print("\n입력 스트림이 닫혀 시뮬레이션 모드로 계속합니다.")
+                except KeyboardInterrupt:
+                    print("\n\n종료합니다.")
+                    raise SystemExit(0)
             print("\n시뮬레이션 모드로 계속합니다...\n")
     
     def scan_input_folder(self):
