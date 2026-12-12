@@ -1,0 +1,748 @@
+{
+  "version": 1,
+  "scope": "tracked files at rollout revision; register every future file",
+  "files": [
+    {
+      "path": ".agents/skills/artifact-custody/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/cardnews-production/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/ci-repair/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/configuration-engineering/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/creative-copy/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/dependency-maintenance/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/documentation-maintenance/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/evidence-debugging/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/keyword-engineering/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/localization-engineering/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/people-operations/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/performance-metrics/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/pipeline-engineering/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/regression-testing/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/release-verification/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/secure-review/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/secure-review/references/checklist.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/skill-evaluation/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/skill-evaluation/evals/cases.json",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/staffing-engineering/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/test-engineering/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/trend-research/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/video-engineering/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/viral-reverse-analysis/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/viral-reverse-analysis/references/metrics.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/visual-quality/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/web-engineering/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".agents/skills/workflow-engineering/SKILL.md",
+      "owner": "skill-evaluation",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Maintain skill instruction/fixture, verify format and boundaries; subject employee does not self-approve"
+    },
+    {
+      "path": ".env.example",
+      "owner": "configuration-engineering",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Verify settings schema and placeholder credentials without disclosure"
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "owner": "ci-repair",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Preserve CI checks; verify workflow and actual runner evidence"
+    },
+    {
+      "path": ".gitignore",
+      "owner": "dependency-maintenance",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Verify install configuration, dependency and credential safety"
+    },
+    {
+      "path": "AGENTS.md",
+      "owner": "skill-evaluation",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Maintain routing and governance without overriding owner approval"
+    },
+    {
+      "path": "API_REQUIREMENT.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "AUTOMATION_STRUCTURE.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "BEST_API_COMBO.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "DEMO_WEB_UI.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "INSTALLATION.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "README.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "SETUP_GUIDE.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "START_NOW.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "SUMMARY.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "WORKFLOW_DIAGRAM.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "__pycache__/keyword_selector.cpython-312.pyc",
+      "owner": "artifact-custody",
+      "reviewer": "secure-review",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "__pycache__/keyword_selector_web.cpython-312.pyc",
+      "owner": "artifact-custody",
+      "reviewer": "secure-review",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "auto_video_creator.py",
+      "owner": "video-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify media/output status, safe files and manual publish boundary"
+    },
+    {
+      "path": "config/api_keys.json",
+      "owner": "configuration-engineering",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Verify settings schema and placeholder credentials without disclosure"
+    },
+    {
+      "path": "config/config.json",
+      "owner": "configuration-engineering",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Verify settings schema and placeholder credentials without disclosure"
+    },
+    {
+      "path": "config/did_integration.json",
+      "owner": "configuration-engineering",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Verify settings schema and placeholder credentials without disclosure"
+    },
+    {
+      "path": "config/employee_roster.json",
+      "owner": "staffing-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate HR routing, capacity, file conflicts, and audit gate"
+    },
+    {
+      "path": "config/file_ownership.json",
+      "owner": "staffing-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate HR routing, capacity, file conflicts, and audit gate"
+    },
+    {
+      "path": "config/gemini_config.json",
+      "owner": "configuration-engineering",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Verify settings schema and placeholder credentials without disclosure"
+    },
+    {
+      "path": "config/keywords.json",
+      "owner": "keyword-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate keyword schema, selection and unverified metric labels"
+    },
+    {
+      "path": "config/languages.json",
+      "owner": "localization-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate multilingual version generation and output isolation"
+    },
+    {
+      "path": "config/search_console_integration.json",
+      "owner": "configuration-engineering",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Verify settings schema and placeholder credentials without disclosure"
+    },
+    {
+      "path": "demo_output.txt",
+      "owner": "artifact-custody",
+      "reviewer": "secure-review",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "docs/API_SETUP_GUIDE.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/DESCRIPTION_GUIDE.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/FILE_STAFFING.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/KEYWORD_SELECTOR.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/PEOPLE_OPERATIONS.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/QUICK_START.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/SKILL_BENCHMARK_2026-12-12.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/WEB_UI_GUIDE.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/WEB_UI_SCREENSHOTS.md",
+      "owner": "documentation-maintenance",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Preserve content, verify local links and actual implementation"
+    },
+    {
+      "path": "docs/archive/README-original.md",
+      "owner": "artifact-custody",
+      "reviewer": "release-verification",
+      "mode": "preserve",
+      "duty": "Preserve exact historical README blob"
+    },
+    {
+      "path": "file_staffing.cjs",
+      "owner": "staffing-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate HR routing, capacity, file conflicts, and audit gate"
+    },
+    {
+      "path": "input/completed/test.jpg",
+      "owner": "artifact-custody",
+      "reviewer": "secure-review",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "input/completed/test.json",
+      "owner": "artifact-custody",
+      "reviewer": "secure-review",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "input/scripts/examples.json",
+      "owner": "artifact-custody",
+      "reviewer": "secure-review",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "input/scripts/script_template.json",
+      "owner": "artifact-custody",
+      "reviewer": "secure-review",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "keyword_selector.py",
+      "owner": "keyword-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate keyword schema, selection and unverified metric labels"
+    },
+    {
+      "path": "keyword_selector_web.py",
+      "owner": "web-engineering",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Validate input, rendering, local-only boundary and UI behavior"
+    },
+    {
+      "path": "main.py",
+      "owner": "pipeline-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify orchestration, state, safe file handling and error recovery"
+    },
+    {
+      "path": "multilingual_selector.py",
+      "owner": "localization-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate multilingual version generation and output isolation"
+    },
+    {
+      "path": "output/optimized/test_metadata.json",
+      "owner": "artifact-custody",
+      "reviewer": "secure-review",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "output/thumbnails/test_thumbnail.png",
+      "owner": "artifact-custody",
+      "reviewer": "secure-review",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "output/videos/test_final.jpg",
+      "owner": "artifact-custody",
+      "reviewer": "secure-review",
+      "mode": "preserve",
+      "duty": "Inventory and preserve data; inspect metadata only for binaries; no deletion or execution"
+    },
+    {
+      "path": "people_operations.cjs",
+      "owner": "staffing-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate HR routing, capacity, file conflicts, and audit gate"
+    },
+    {
+      "path": "prompts/prompts.json",
+      "owner": "creative-copy",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Verify prompt schema, factual claims and brand-neutral content"
+    },
+    {
+      "path": "requirements.txt",
+      "owner": "dependency-maintenance",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Verify install configuration, dependency and credential safety"
+    },
+    {
+      "path": "setup.bat",
+      "owner": "dependency-maintenance",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Verify install configuration, dependency and credential safety"
+    },
+    {
+      "path": "setup.sh",
+      "owner": "dependency-maintenance",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Verify install configuration, dependency and credential safety"
+    },
+    {
+      "path": "shorts_creator.py",
+      "owner": "video-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify media/output status, safe files and manual publish boundary"
+    },
+    {
+      "path": "simple_app.html",
+      "owner": "web-engineering",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Validate input, rendering, local-only boundary and UI behavior"
+    },
+    {
+      "path": "static/css/style.css",
+      "owner": "web-engineering",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Validate input, rendering, local-only boundary and UI behavior"
+    },
+    {
+      "path": "static/js/script.js",
+      "owner": "web-engineering",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Validate input, rendering, local-only boundary and UI behavior"
+    },
+    {
+      "path": "templates/index.html",
+      "owner": "web-engineering",
+      "reviewer": "secure-review",
+      "mode": "maintain",
+      "duty": "Validate input, rendering, local-only boundary and UI behavior"
+    },
+    {
+      "path": "tests/test_file_staffing.cjs",
+      "owner": "test-engineering",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "tests/test_legacy_video_status.py",
+      "owner": "test-engineering",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "tests/test_output_safety.py",
+      "owner": "test-engineering",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "tests/test_people_operations.cjs",
+      "owner": "test-engineering",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "tests/test_verify_project.py",
+      "owner": "test-engineering",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "tests/test_web_rendering.cjs",
+      "owner": "test-engineering",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "tests/test_workflow_safety.py",
+      "owner": "test-engineering",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "tests/test_workflow_status.py",
+      "owner": "test-engineering",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "verify_project.py",
+      "owner": "test-engineering",
+      "reviewer": "release-verification",
+      "mode": "maintain",
+      "duty": "Retain and strengthen tests; independent regression employee executes them"
+    },
+    {
+      "path": "workflow_safety.py",
+      "owner": "pipeline-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify orchestration, state, safe file handling and error recovery"
+    },
+    {
+      "path": "workflows/automation_workflow.json",
+      "owner": "workflow-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify workflow input/output, approvals and real integration boundaries"
+    },
+    {
+      "path": "workflows/complete_workflow.json",
+      "owner": "workflow-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify workflow input/output, approvals and real integration boundaries"
+    },
+    {
+      "path": "workflows/employee_tasks.example.json",
+      "owner": "staffing-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate HR routing, capacity, file conflicts, and audit gate"
+    },
+    {
+      "path": "workflows/file_staffing.example.json",
+      "owner": "staffing-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Validate HR routing, capacity, file conflicts, and audit gate"
+    },
+    {
+      "path": "workflows/keyword_optimization.json",
+      "owner": "workflow-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify workflow input/output, approvals and real integration boundaries"
+    },
+    {
+      "path": "workflows/manual_input_workflow.json",
+      "owner": "workflow-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify workflow input/output, approvals and real integration boundaries"
+    },
+    {
+      "path": "workflows/nocode_integration.json",
+      "owner": "workflow-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify workflow input/output, approvals and real integration boundaries"
+    },
+    {
+      "path": "workflows/product_research.json",
+      "owner": "workflow-engineering",
+      "reviewer": "regression-testing",
+      "mode": "maintain",
+      "duty": "Verify workflow input/output, approvals and real integration boundaries"
+    }
+  ]
+}

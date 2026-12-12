@@ -53,3 +53,6 @@ No automatic API calls, social posts, credential changes, CI bypass, new subscri
 ### 인사팀 업무 분리 및 과부하 최종 재검수
 
 인사팀이 전문 업무 대기열에 중복 등록되는 잘못된 명부와 산출물 정의가 없는 직원이 허용되는 문제를 실제 이전 코드에서 재현 후 차단했다. 역할별 부하, 배정 용량, 사용률, 용량 대기 업무 수·잔여 작업량을 출력한다. 기존 21개에 신규 3개 테스트를 추가했으며, 그중 하나는 100개 결정론적 배정 사례를 확인한다. 정확한 JS 소스와 명부를 격리된 V8 실행 환경에서 검증했다. 실제 Node CLI 파일 입출력 및 GitHub CI는 미검증 상태다.
+
+## File-specific organization
+See [FILE_STAFFING.md](FILE_STAFFING.md). The new file ownership registry and intake router complement the existing planner. 25 skill roles including separate HR. Preserve original files, independent review and existing tests. No paid agent runtime is started.

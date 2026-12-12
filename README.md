@@ -524,3 +524,15 @@ node tests/test_people_operations.cjs
 - 예시 계획: 12개 업무 중 4개 배정, 8개 대기, 추가 가상 슬롯 1개. 이는 실제 업무 수행 결과가 아닙니다.
 - GitHub Actions 오류는 별도 미해결 장애로 유지합니다. 검사 삭제, 강제 통과, 원본 브랜치 강제 병합을 하지 않습니다.
 - 기존 README 원문은 [보존 문서](docs/archive/README-original.md)에서 확인할 수 있습니다.
+
+## 파일별 전문 직원 배정 (현재 조직)
+
+위 기존 13개 역할 안내는 이전 단계 기록입니다. 파일별 전문 직원 12개를 추가하여 현재 인사팀 1개 + 전문 직원 24개, 총 25개 역할입니다. [최신 직원 명부](config/employee_roster.json)와 [파일별 전담 직원 명부](config/file_ownership.json), [운영 및 조사 보고서](docs/FILE_STAFFING.md)가 현재 기준입니다.
+
+```bash
+node file_staffing.cjs --check
+node file_staffing.cjs --audit
+node file_staffing.cjs workflows/file_staffing.example.json
+node tests/test_file_staffing.cjs
+``
+각 파일에 적합한 직원 스킬을 연결하며, 인사팀은 독립 작업의 과부하 시 같은 전문 직무의 추가 슬롯을 배정합니다. 실제 AI 직원 프로세스가 실행된다는 의미가 아닙니다. 모든 기존 문서와 원문 아카이브는 유지합니다.

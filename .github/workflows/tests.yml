@@ -35,3 +35,8 @@ jobs:
 
       - name: Run employee allocation regression tests
         run: node tests/test_people_operations.cjs
+      - name: Check file ownership and staffing regressions
+        run: |
+          node file_staffing.cjs --check
+          node tests/test_file_staffing.cjs
+          node file_staffing.cjs workflows/file_staffing.example.json
